@@ -70,31 +70,104 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ── 5. Arm collab demo (Sistem Gerak) ── */
-  const collabBtn    = document.getElementById('collabBtn');
-  const armDiagram   = document.querySelector('.arm-diagram');
-  const collabSteps  = document.querySelectorAll('.collab-step');
+  const collabBtn          = document.getElementById('collabBtn');
+  const armStage           = document.getElementById('collabVisual');
+  const armDiagram         = document.getElementById('armDiagram');
+  const armStateLabel      = document.getElementById('armStateLabel');
+  const bisepStatus        = document.getElementById('bisepStatus');
+  const trisepStatus       = document.getElementById('trisepStatus');
+  const bisepStatusMobile  = document.getElementById('bisepStatusMobile');
+  const trisepStatusMobile = document.getElementById('trisepStatusMobile');
+  const collabMuscleStep   = document.getElementById('collabMuscleStep');
+  const collabSteps        = document.querySelectorAll('.collab-step');
   let armBent = false;
+  let stepTimers = [];
 
-  if (collabBtn && armDiagram) {
-    collabBtn.addEventListener('click', () => {
-      armBent = !armBent;
-      armDiagram.classList.toggle('bent', armBent);
-      collabBtn.classList.toggle('active', armBent);
+  function setMuscleStatus(el, contracted) {
+    if (!el) return;
+    el.textContent = contracted ? 'Kontraksi · memendek' : 'Relaksasi · memanjang';
+    el.classList.toggle('arm-callout__status--contract', contracted);
+    el.classList.toggle('arm-callout__status--relax', !contracted);
+  }
 
-      const btnText = collabBtn.querySelector('.collab-demo__btn-text');
+  function updateArmDemo() {
+    armDiagram.classList.toggle('bent', armBent);
+    if (armStage) armStage.classList.toggle('is-bent', armBent);
+    collabBtn.classList.toggle('active', armBent);
+    collabBtn.setAttribute('aria-pressed', String(armBent));
+
+    const btnText = collabBtn.querySelector('.collab-demo__btn-text');
+    const btnIcon = collabBtn.querySelector('.collab-demo__btn-icon');
+    if (btnText) {
       btnText.textContent = armBent
         ? 'Klik lagi untuk meluruskan lengan'
         : 'Klik untuk simulasi menekuk lengan';
+    }
+    if (btnIcon) {
+      btnIcon.textContent = armBent ? '↩️' : '💪';
+    }
 
-      // Animate steps one by one
-      if (armBent) {
-        collabSteps.forEach((s, i) => {
-          setTimeout(() => s.classList.add('collab-step--active'), i * 300);
-        });
-      } else {
-        collabSteps.forEach(s => s.classList.remove('collab-step--active'));
-        setTimeout(() => collabSteps[0].classList.add('collab-step--active'), 200);
+    if (armStateLabel) {
+      armStateLabel.textContent = armBent
+        ? 'Lengan Ditekuk (Fleksi)'
+        : 'Lengan Lurus (Ekstensi)';
+    }
+
+    // Antagonis: ditekuk -> bisep kontraksi, trisep relaksasi; lurus -> sebaliknya
+    setMuscleStatus(bisepStatus, armBent);
+    setMuscleStatus(bisepStatusMobile, armBent);
+    setMuscleStatus(trisepStatus, !armBent);
+    setMuscleStatus(trisepStatusMobile, !armBent);
+
+    if (collabMuscleStep) {
+      collabMuscleStep.innerHTML = armBent
+        ? '<strong>Saat ditekuk:</strong> otot bisep berkontraksi (menebal), otot trisep relaksasi'
+        : '<strong>Saat lurus:</strong> otot trisep berkontraksi, otot bisep relaksasi';
+    }
+
+    // Clear previous animation timers to avoid flicker on rapid clicks
+    stepTimers.forEach(t => clearTimeout(t));
+    stepTimers = [];
+
+    if (armBent) {
+      collabSteps.forEach((s, i) => {
+        stepTimers.push(setTimeout(() => s.classList.add('collab-step--active'), i * 240));
+      });
+    } else {
+      collabSteps.forEach(s => s.classList.remove('collab-step--active'));
+      stepTimers.push(setTimeout(() => collabSteps[0].classList.add('collab-step--active'), 180));
+    }
+  }
+
+  function toggleArmDemo() {
+    armBent = !armBent;
+    updateArmDemo();
+  }
+
+  if (collabBtn && armDiagram) {
+    collabBtn.addEventListener('click', toggleArmDemo);
+
+    armDiagram.addEventListener('click', (e) => {
+      if (e.target.closest('.arm-callout')) return;
+      toggleArmDemo();
+    });
+
+    armDiagram.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleArmDemo();
       }
+    });
+
+    // Hover callout to highlight corresponding anatomical part
+    armDiagram.querySelectorAll('.arm-callout[data-part]').forEach(callout => {
+      const part = callout.dataset.part;
+      callout.addEventListener('mouseenter', () => {
+        armDiagram.dataset.highlight = part;
+      });
+      callout.addEventListener('mouseleave', () => {
+        delete armDiagram.dataset.highlight;
+      });
     });
   }
 
