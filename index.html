@@ -304,42 +304,198 @@
         <!-- Interactive: Kerja Sama Sistem Gerak -->
         <div class="interactive-box interactive-box--gerak" data-reveal>
           <h3 class="interactive-box__title">💡 Bagaimana Tulang, Sendi, dan Otot Bekerja Sama?</h3>
+          <p class="collab-demo__subtitle">
+            Amati bagaimana otot bisep dan trisep bekerja secara berlawanan (antagonis) menggerakkan tulang lengan melalui sendi siku.
+          </p>
           <div class="collab-demo">
-            <button class="collab-demo__btn" id="collabBtn">
+            <button type="button" class="collab-demo__btn" id="collabBtn" aria-pressed="false">
               <span class="collab-demo__btn-text">Klik untuk simulasi menekuk lengan</span>
-              <span class="collab-demo__btn-icon">👆</span>
+              <span class="collab-demo__btn-icon" aria-hidden="true">💪</span>
             </button>
-            <div class="collab-demo__visual" id="collabVisual">
-              <div class="arm-diagram">
-                <div class="arm-diagram__upper" id="armUpper">
-                  <span class="arm-diagram__label arm-diagram__label--bone">Tulang Lengan Atas</span>
-                </div>
-                <div class="arm-diagram__joint" id="armJoint">
-                  <span class="arm-diagram__label arm-diagram__label--joint">Sendi Siku</span>
-                </div>
-                <div class="arm-diagram__lower" id="armLower">
-                  <span class="arm-diagram__label arm-diagram__label--bone">Tulang Lengan Bawah</span>
-                </div>
-                <div class="arm-diagram__muscle arm-diagram__muscle--bisep" id="bisep">
-                  <span class="arm-diagram__label arm-diagram__label--muscle">Bisep<br><small>kontraksi</small></span>
-                </div>
-                <div class="arm-diagram__muscle arm-diagram__muscle--trisep" id="trisep">
-                  <span class="arm-diagram__label arm-diagram__label--muscle">Trisep<br><small>relaksasi</small></span>
+
+            <div class="arm-stage" id="collabVisual">
+              <div class="arm-stage__bar">
+                <span class="arm-state-badge" id="armStateBadge">
+                  <span class="arm-state-badge__dot" aria-hidden="true"></span>
+                  <span>Posisi: <strong id="armStateLabel">Lengan Lurus (Ekstensi)</strong></span>
+                </span>
+                <div class="arm-stage__legend" aria-hidden="true">
+                  <span class="arm-legend-chip arm-legend-chip--contract">
+                    <span class="arm-legend-chip__dot"></span>Kontraksi
+                  </span>
+                  <span class="arm-legend-chip arm-legend-chip--relax">
+                    <span class="arm-legend-chip__dot"></span>Relaksasi
+                  </span>
                 </div>
               </div>
+
+              <div class="arm-diagram" id="armDiagram" role="button" tabindex="0" aria-label="Simulasi interaktif kerja otot dan tulang lengan. Klik untuk menekuk atau meluruskan lengan.">
+                <!-- Anatomical guides & SVG leader lines -->
+                <svg class="arm-diagram__guides" viewBox="0 0 820 430" preserveAspectRatio="none" aria-hidden="true">
+                  <!-- Motion arc showing elbow hinge sweep -->
+                  <path class="arm-arc arm-arc--track" d="M 550 266 A 82 82 0 0 0 511 196" />
+                  <path class="arm-arc arm-arc--arrow" d="M 518 190 L 509 196 L 516 205" />
+
+                  <!-- Desktop callout leader lines -->
+                  <g class="arm-leaders">
+                    <!-- 1. Otot Bisep -->
+                    <polyline class="arm-leader arm-leader--bisep" points="145,60 286,60 348,186" />
+                    <circle class="arm-leader-dot arm-leader-dot--bisep" cx="348" cy="186" r="4" />
+
+                    <!-- 2. Tulang Lengan Atas -->
+                    <line class="arm-leader arm-leader--upper" x1="140" y1="266" x2="256" y2="266" />
+                    <circle class="arm-leader-dot arm-leader-dot--upper" cx="256" cy="266" r="4" />
+
+                    <!-- 3. Otot Trisep -->
+                    <polyline class="arm-leader arm-leader--trisep" points="145,364 286,364 334,316" />
+                    <circle class="arm-leader-dot arm-leader-dot--trisep" cx="334" cy="316" r="4" />
+
+                    <!-- 4. Sendi Siku -->
+                    <line class="arm-leader arm-leader--joint" x1="468" y1="355" x2="468" y2="290" />
+                    <circle class="arm-leader-dot arm-leader-dot--joint" cx="468" cy="290" r="4" />
+
+                    <!-- 5. Tulang Lengan Bawah (straight vs bent leader) -->
+                    <g class="arm-leader-group arm-leader-group--straight">
+                      <polyline class="arm-leader arm-leader--lower" points="706,72 706,178 614,246" />
+                      <circle class="arm-leader-dot arm-leader-dot--lower" cx="614" cy="246" r="4" />
+                    </g>
+                    <g class="arm-leader-group arm-leader-group--bent">
+                      <polyline class="arm-leader arm-leader--lower" points="650,64 594,64 556,128" />
+                      <circle class="arm-leader-dot arm-leader-dot--lower" cx="556" cy="128" r="4" />
+                    </g>
+                  </g>
+                </svg>
+
+                <!-- Anatomical illustration layers -->
+                <div class="arm-part arm-part--upper" id="armUpper">
+                  <img
+                    src="tulang-lengan-atas.jpg"
+                    alt="Ilustrasi Tulang Lengan Atas (Humerus)"
+                    class="arm-part__img arm-part__img--upper"
+                    draggable="false"
+                  >
+                </div>
+
+                <div class="arm-part arm-part--lower-pivot" id="armLower">
+                  <div class="arm-part__lower-bone">
+                    <img
+                      src="tulang-lengan-bawah.jpg"
+                      alt="Ilustrasi Tulang Lengan Bawah (Pengumpil dan Hasta)"
+                      class="arm-part__img arm-part__img--lower"
+                      draggable="false"
+                    >
+                  </div>
+                </div>
+
+                <div class="arm-part arm-part--bisep" id="bisep">
+                  <img
+                    src="otot-bisep.jpg"
+                    alt="Ilustrasi Otot Bisep"
+                    class="arm-part__img arm-part__img--bisep"
+                    draggable="false"
+                  >
+                </div>
+
+                <div class="arm-part arm-part--trisep" id="trisep">
+                  <img
+                    src="otot-trisep.jpg"
+                    alt="Ilustrasi Otot Trisep"
+                    class="arm-part__img arm-part__img--trisep"
+                    draggable="false"
+                  >
+                </div>
+
+                <div class="arm-part arm-part--joint" id="armJoint" aria-hidden="true">
+                  <span class="arm-joint__ring"></span>
+                  <span class="arm-joint__core"></span>
+                </div>
+
+                <!-- Desktop callout labels -->
+                <div class="arm-callout arm-callout--bisep" data-part="bisep">
+                  <span class="arm-callout__title">Otot Bisep</span>
+                  <span class="arm-callout__status arm-callout__status--relax" id="bisepStatus">Relaksasi · memanjang</span>
+                </div>
+
+                <div class="arm-callout arm-callout--upper" data-part="upper">
+                  <span class="arm-callout__title">Tulang Lengan Atas</span>
+                  <span class="arm-callout__sub">Humerus (penopang)</span>
+                </div>
+
+                <div class="arm-callout arm-callout--trisep" data-part="trisep">
+                  <span class="arm-callout__title">Otot Trisep</span>
+                  <span class="arm-callout__status arm-callout__status--contract" id="trisepStatus">Kontraksi · memendek</span>
+                </div>
+
+                <div class="arm-callout arm-callout--joint" data-part="joint">
+                  <span class="arm-callout__title">Sendi Siku</span>
+                  <span class="arm-callout__sub">Sendi engsel (poros)</span>
+                </div>
+
+                <div class="arm-callout arm-callout--lower" data-part="lower">
+                  <span class="arm-callout__title">Tulang Lengan Bawah</span>
+                  <span class="arm-callout__sub">Pengumpil &amp; Hasta</span>
+                </div>
+
+                <!-- Compact numbered markers for small mobile screens -->
+                <span class="arm-pin arm-pin--1" aria-hidden="true">1</span>
+                <span class="arm-pin arm-pin--2" aria-hidden="true">2</span>
+                <span class="arm-pin arm-pin--3" aria-hidden="true">3</span>
+                <span class="arm-pin arm-pin--4" aria-hidden="true">4</span>
+                <span class="arm-pin arm-pin--5" aria-hidden="true">5</span>
+              </div>
+
+              <!-- Mobile legend (shown below stage on narrow screens) -->
+              <ul class="arm-mobile-legend" aria-label="Keterangan bagian lengan">
+                <li>
+                  <span class="arm-mobile-legend__num">1</span>
+                  <div>
+                    <strong>Otot Bisep</strong>
+                    <span class="arm-mobile-legend__status arm-callout__status--relax" id="bisepStatusMobile">Relaksasi · memanjang</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="arm-mobile-legend__num">2</span>
+                  <div>
+                    <strong>Tulang Lengan Atas</strong>
+                    <span>Humerus</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="arm-mobile-legend__num">3</span>
+                  <div>
+                    <strong>Otot Trisep</strong>
+                    <span class="arm-mobile-legend__status arm-callout__status--contract" id="trisepStatusMobile">Kontraksi · memendek</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="arm-mobile-legend__num">4</span>
+                  <div>
+                    <strong>Sendi Siku</strong>
+                    <span>Sendi engsel (poros)</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="arm-mobile-legend__num">5</span>
+                  <div>
+                    <strong>Tulang Lengan Bawah</strong>
+                    <span>Pengumpil &amp; Hasta</span>
+                  </div>
+                </li>
+              </ul>
             </div>
+
             <div class="collab-demo__steps" id="collabSteps">
               <div class="collab-step collab-step--active">
                 <span class="collab-step__icon">🦴</span>
-                <span class="collab-step__text"><strong>Tulang</strong> menjadi tuas penggerak</span>
+                <span class="collab-step__text"><strong>Tulang</strong> menjadi tuas penggerak (lengan atas &amp; lengan bawah)</span>
               </div>
               <div class="collab-step">
                 <span class="collab-step__icon">🔗</span>
-                <span class="collab-step__text"><strong>Sendi siku</strong> menjadi titik engsel</span>
+                <span class="collab-step__text"><strong>Sendi siku</strong> menjadi titik engsel tempat lengan berputar</span>
               </div>
               <div class="collab-step">
                 <span class="collab-step__icon">💪</span>
-                <span class="collab-step__text"><strong>Otot bisep</strong> berkontraksi, trisep relaksasi</span>
+                <span class="collab-step__text" id="collabMuscleStep"><strong>Saat lurus:</strong> otot trisep berkontraksi, otot bisep relaksasi</span>
               </div>
             </div>
           </div>
