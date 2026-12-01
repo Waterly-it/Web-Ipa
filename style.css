@@ -911,6 +911,36 @@
     background: var(--bg-white);
   }
 
+  /* Variant for Sistem Gerak (sits on warm linen --bg section) */
+  .saraf-explorer--gerak .saraf-btn {
+    background: var(--bg-white);
+  }
+
+  .saraf-explorer--gerak .saraf-btn.active {
+    background: #F4F9F6;
+  }
+
+  .saraf-explorer--gerak .saraf-detail {
+    background: var(--bg-white);
+  }
+
+  .saraf-explorer--gerak .saraf-detail__media {
+    height: 370px;
+    background: #FAFBF9;
+  }
+
+  .saraf-explorer--gerak .saraf-detail__media img {
+    border-radius: 6px;
+  }
+
+  .saraf-explorer--gerak .card__detail {
+    margin-bottom: 18px;
+  }
+
+  .saraf-explorer--gerak .card__example {
+    background: var(--surface-2);
+  }
+
   /* ── Interactive Box ── */
   .interactive-box {
     background: var(--bg-white);
