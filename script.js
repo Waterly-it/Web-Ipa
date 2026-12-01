@@ -472,47 +472,129 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ── 7. Flow diagram ── */
   const flowData = [
     {
+      step: 'Tahap 1 dari 6 · Stimulus',
       title: 'Rangsangan (Stimulus)',
-      text: 'Perubahan di lingkungan yang dapat dideteksi oleh tubuh. Contoh: cahaya matahari, suara bel, sentuhan benda panas, bau makanan, rasa manis. Rangsangan bisa berasal dari luar tubuh (eksternal) maupun dari dalam tubuh (internal seperti rasa lapar).'
+      lightboxTitle: 'Tahap 1: Rangsangan (Stimulus) pada Lengkung Refleks',
+      image: 'alur-rangsangan.jpg',
+      alt: 'Diagram lengkung refleks menunjukkan rangsangan duri kaktus menyentuh ujung jari',
+      isPhoto: false,
+      text: 'Perubahan di lingkungan yang dapat dideteksi oleh tubuh. Contoh: cahaya matahari, suara bel, sentuhan benda panas, bau makanan, rasa manis. Rangsangan bisa berasal dari luar tubuh (eksternal) maupun dari dalam tubuh (internal seperti rasa lapar).',
+      note: '<strong>Contoh pada gambar:</strong> Duri kaktus yang menyentuh ujung jari bertindak sebagai <em>Stimulus</em> (rangsangan nyeri) yang langsung memicu sinyal saraf.'
     },
     {
+      step: 'Tahap 2 dari 6 · Penerima Indra',
       title: 'Reseptor (Penerima Rangsangan)',
-      text: 'Ujung saraf khusus di organ indra yang menangkap rangsangan dan mengubahnya menjadi impuls saraf (sinyal listrik). Contoh: sel kerucut di mata (cahaya), sel rambut di telinga (suara), ujung saraf bebas di kulit (nyeri dan suhu).'
+      lightboxTitle: 'Tahap 2: Reseptor pada Mata Manusia',
+      image: 'alur-reseptor.jpg',
+      alt: 'Foto close-up mata manusia sebagai organ reseptor cahaya',
+      isPhoto: true,
+      text: 'Ujung saraf khusus di organ indra yang menangkap rangsangan dan mengubahnya menjadi impuls saraf (sinyal listrik). Contoh: sel kerucut di mata (cahaya), sel rambut di telinga (suara), ujung saraf bebas di kulit (nyeri dan suhu).',
+      note: '<strong>Contoh pada gambar:</strong> Mata memiliki sel reseptor cahaya (fotoreseptor) di retina yang menangkap cahaya dan mengubahnya menjadi impuls listrik ke otak.'
     },
     {
+      step: 'Tahap 3 dari 6 · Jalur Aferen',
       title: 'Saraf Sensorik (Aferen)',
-      text: 'Neuron yang membawa impuls dari reseptor menuju sistem saraf pusat (otak atau sumsum tulang belakang). Sinyal bergerak sebagai impuls listrik yang merambat sepanjang serabut saraf dengan kecepatan hingga 120 m/detik.'
+      lightboxTitle: 'Tahap 3: Jalur Saraf Sensorik (Aferen) & Motorik (Eferen)',
+      image: 'alur-sensorik.jpg',
+      alt: 'Diagram saraf aferen membawa impuls dari kulit menuju sumsum tulang belakang',
+      isPhoto: false,
+      text: 'Neuron yang membawa impuls dari reseptor menuju sistem saraf pusat (otak atau sumsum tulang belakang). Sinyal bergerak sebagai impuls listrik yang merambat sepanjang serabut saraf dengan kecepatan hingga 120 m/detik.',
+      note: '<strong>Contoh pada gambar:</strong> Lihat jalur panah atas (<em>Afferent nerve</em>) yang mengalirkan impuls dari kulit (<em>Skin</em>) menuju sumsum tulang belakang (<em>Spinal cord</em>).'
     },
     {
+      step: 'Tahap 4 dari 6 · Pemrosesan',
       title: 'Pusat Saraf (Otak / Sumsum Tulang Belakang)',
-      text: 'Tempat pemrosesan informasi. Otak memproses rangsangan untuk gerak sadar — menganalisis situasi dan memutuskan respons. Sumsum tulang belakang memproses gerak refleks — memberikan respons cepat tanpa menunggu analisis otak.'
+      lightboxTitle: 'Tahap 4: Anatomi Otak sebagai Pusat Saraf',
+      image: 'alur-pusat.jpg',
+      alt: 'Diagram anatomi bagian-bagian otak manusia sebagai pusat pengolahan informasi',
+      isPhoto: false,
+      text: 'Tempat pemrosesan informasi. Otak memproses rangsangan untuk gerak sadar — menganalisis situasi dan memutuskan respons. Sumsum tulang belakang memproses gerak refleks — memberikan respons cepat tanpa menunggu analisis otak.',
+      note: '<strong>Contoh pada gambar:</strong> Bagian otak seperti <em>Cerebrum</em>, <em>Thalamus</em>, <em>Cerebellum</em>, dan <em>Medulla</em> bekerja sama mengolah informasi dan mengambil keputusan gerak.'
     },
     {
+      step: 'Tahap 5 dari 6 · Jalur Eferen',
       title: 'Saraf Motorik (Eferen)',
-      text: 'Neuron yang membawa perintah dari pusat saraf menuju efektor (organ pelaksana). Saraf motorik menerjemahkan "keputusan" menjadi instruksi konkret bagi otot atau kelenjar untuk melakukan tindakan.'
+      lightboxTitle: 'Tahap 5: Bentuk Neuron Motorik Multipolar & Jenis Neuron Lainnya',
+      image: 'alur-motorik.webp',
+      alt: 'Diagram perbandingan bipolar interneuron, unipolar sensory neuron, dan multipolar motor neuron',
+      isPhoto: false,
+      text: 'Neuron yang membawa perintah dari pusat saraf menuju efektor (organ pelaksana). Saraf motorik menerjemahkan "keputusan" menjadi instruksi konkret bagi otot atau kelenjar untuk melakukan tindakan.',
+      note: '<strong>Contoh pada gambar:</strong> <em>Multipolar Motor Neuron</em> (kanan) memiliki banyak dendrit dan akson panjang untuk menghantarkan perintah gerak langsung menuju serabut otot.'
     },
     {
+      step: 'Tahap 6 dari 6 · Pelaksana Gerak',
       title: 'Efektor (Pelaksana Respons)',
-      text: 'Organ yang melaksanakan respons berdasarkan perintah dari pusat saraf. Efektor utama adalah otot (menghasilkan gerakan) dan kelenjar (menghasilkan sekresi). Contoh: otot bisep berkontraksi untuk menekuk lengan, kelenjar keringat menghasilkan keringat saat panas.'
+      lightboxTitle: 'Tahap 6: Organ Efektor (Otot Lengan) Melaksanakan Respons Gerak',
+      image: 'alur-rangsangan.jpg',
+      alt: 'Diagram organ efektor otot lengan menarik tangan menjauhi stimulus duri kaktus',
+      isPhoto: false,
+      text: 'Organ yang melaksanakan respons berdasarkan perintah dari pusat saraf. Efektor utama adalah otot (menghasilkan gerakan) dan kelenjar (menghasilkan sekresi). Contoh: otot bisep berkontraksi untuk menekuk lengan, kelenjar keringat menghasilkan keringat saat panas.',
+      note: '<strong>Contoh pada gambar:</strong> Perhatikan bagian bawah bertanda <em>Effector Organ</em> — otot lengan berkontraksi menghasilkan <em>Response</em> menarik tangan menjauhi duri.'
     }
   ];
 
-  document.querySelectorAll('.flow-node').forEach(node => {
+  const flowNodes    = document.querySelectorAll('.flow-node');
+  const flowCard     = document.getElementById('flowCard');
+  const flowMediaBtn = document.getElementById('flowMediaBtn');
+  const flowImg      = document.getElementById('flowImg');
+  const flowStepEl   = document.getElementById('flowStep');
+  const flowTitleEl  = document.getElementById('flowTitle');
+  const flowTextEl   = document.getElementById('flowText');
+  const flowNoteEl   = document.getElementById('flowNote');
+  const flowPrevBtn  = document.getElementById('flowPrev');
+  const flowNextBtn  = document.getElementById('flowNext');
+  let activeFlowIdx  = 0;
+
+  function selectFlowStep(idx) {
+    if (idx < 0 || idx >= flowData.length) return;
+    activeFlowIdx = idx;
+    const d = flowData[idx];
+
+    flowNodes.forEach((n, i) => {
+      const isCurrent = i === idx;
+      n.classList.toggle('flow-node--active', isCurrent);
+      n.setAttribute('aria-selected', String(isCurrent));
+    });
+
+    if (flowStepEl)  flowStepEl.textContent  = d.step;
+    if (flowTitleEl) flowTitleEl.textContent = d.title;
+    if (flowTextEl)  flowTextEl.textContent  = d.text;
+    if (flowNoteEl)  flowNoteEl.innerHTML    = d.note;
+
+    if (flowImg) {
+      flowImg.src = d.image;
+      flowImg.alt = d.alt;
+    }
+    if (flowMediaBtn) {
+      flowMediaBtn.dataset.lightboxSrc   = d.image;
+      flowMediaBtn.dataset.lightboxTitle = d.lightboxTitle;
+      flowMediaBtn.setAttribute('aria-label', `Perbesar gambar ${d.title}`);
+      flowMediaBtn.classList.toggle('flow-detail__media--photo', Boolean(d.isPhoto));
+    }
+
+    if (flowPrevBtn) flowPrevBtn.disabled = idx === 0;
+    if (flowNextBtn) flowNextBtn.disabled = idx === flowData.length - 1;
+
+    if (flowCard) {
+      flowCard.style.animation = 'none';
+      flowCard.offsetHeight;
+      flowCard.style.animation = 'fadeSlide .3s ease';
+    }
+  }
+
+  flowNodes.forEach(node => {
     node.addEventListener('click', () => {
-      document.querySelectorAll('.flow-node').forEach(n => n.classList.remove('flow-node--active'));
-      node.classList.add('flow-node--active');
-
-      const idx = parseInt(node.dataset.flow);
-      const d = flowData[idx];
-      document.getElementById('flowTitle').textContent = d.title;
-      document.getElementById('flowText').textContent = d.text;
-
-      const card = document.querySelector('.flow-detail__card');
-      card.style.animation = 'none';
-      card.offsetHeight;
-      card.style.animation = 'fadeSlide .3s ease';
+      const idx = parseInt(node.dataset.flow, 10);
+      selectFlowStep(idx);
     });
   });
+
+  if (flowPrevBtn) {
+    flowPrevBtn.addEventListener('click', () => selectFlowStep(activeFlowIdx - 1));
+  }
+  if (flowNextBtn) {
+    flowNextBtn.addEventListener('click', () => selectFlowStep(activeFlowIdx + 1));
+  }
 
   /* ── 8. Quiz ── */
   const quizQuestions = [
