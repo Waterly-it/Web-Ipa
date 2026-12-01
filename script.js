@@ -207,41 +207,76 @@ document.addEventListener('DOMContentLoaded', () => {
   const scenarios = [
     {
       type: 'sadar',
+      image: 'skenario-buku.jpg',
+      imgClass: 'buku',
+      alt: 'Anak meraih buku di rak perpustakaan',
       title: 'Mengambil Buku di Rak — Gerak Sadar',
       text: 'Mata melihat buku → sinyal dikirim ke otak → otak memproses dan memutuskan mengambil buku → perintah dikirim melalui saraf motorik → otot lengan berkontraksi → tangan mengambil buku. Proses ini melibatkan kesadaran penuh dan keputusan dari otak besar (serebrum).'
     },
     {
       type: 'refleks',
+      image: 'skenario-wajan.jpg',
+      imgClass: 'wajan',
+      alt: 'Luka bakar ringan pada tangan akibat menyentuh wajan panas',
       title: 'Menyentuh Wajan Panas — Gerak Refleks',
       text: 'Kulit tangan menyentuh wajan panas → reseptor rasa nyeri di kulit mengirim sinyal → sinyal langsung diproses di sumsum tulang belakang → perintah segera dikirim ke otot → tangan ditarik dengan cepat. Otak baru "tahu" setelah tangan sudah ditarik. Ini adalah mekanisme perlindungan tubuh yang sangat cepat.'
     },
     {
       type: 'sadar',
+      image: 'skenario-bola.jpg',
+      imgClass: 'bola',
+      alt: 'Pemain sepak bola menendang bola di lapangan',
       title: 'Menendang Bola — Gerak Sadar',
       text: 'Mata melihat bola mendekat → sinyal visual dikirim ke otak → otak menghitung waktu dan arah tendangan → perintah dikirim melalui saraf motorik → otot paha dan betis berkontraksi secara terkoordinasi → kaki menendang bola. Seluruh proses dikendalikan secara sadar oleh otak.'
     },
     {
       type: 'refleks',
+      image: 'skenario-pupil.jpg',
+      imgClass: 'pupil',
+      alt: 'Perbandingan pupil mata mengecil saat cahaya terang dan melebar saat gelap',
       title: 'Pupil Mengecil di Cahaya Terang — Gerak Refleks',
       text: 'Cahaya terang masuk ke mata → reseptor cahaya di retina mengirim sinyal → sinyal diproses di batang otak (bukan serebrum) → perintah dikirim ke otot iris → pupil mengecil otomatis. Kita tidak bisa mengontrol ini secara sadar — ini adalah refleks pupil yang melindungi retina dari kerusakan.'
     }
   ];
 
-  document.querySelectorAll('.scenario-btn').forEach(btn => {
+  const scenarioBtns = document.querySelectorAll('.scenario-btn');
+  scenarioBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
+      scenarioBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
 
-      const idx = parseInt(btn.dataset.scenario);
+      const idx = parseInt(btn.dataset.scenario, 10);
       const s = scenarios[idx];
       const resultEl = document.getElementById('scenarioResult');
+      if (!s || !resultEl) return;
 
+      const mediaModifier = s.imgClass === 'pupil' ? ' scenario-result__media--pupil' : '';
+
+      resultEl.classList.add('scenario-result--filled');
       resultEl.innerHTML = `
-        <span class="scenario-result__type scenario-result__type--${s.type}">
-          ${s.type === 'sadar' ? '🧠 Gerak Sadar' : '⚡ Gerak Refleks'}
-        </span>
-        <h4 class="scenario-result__title">${s.title}</h4>
-        <p class="scenario-result__text">${s.text}</p>
+        <div class="scenario-result__grid">
+          <button
+            type="button"
+            class="scenario-result__media${mediaModifier}"
+            data-lightbox-src="${s.image}"
+            data-lightbox-title="${s.title}"
+            aria-label="Perbesar foto ${s.title}"
+          >
+            <img src="${s.image}" alt="${s.alt}" class="scenario-btn__img scenario-btn__img--${s.imgClass}">
+            <span class="scenario-result__zoom" aria-hidden="true">🔍 Perbesar</span>
+          </button>
+          <div class="scenario-result__body">
+            <span class="scenario-result__type scenario-result__type--${s.type}">
+              ${s.type === 'sadar' ? '🧠 Gerak Sadar' : '⚡ Gerak Refleks'}
+            </span>
+            <h4 class="scenario-result__title">${s.title}</h4>
+            <p class="scenario-result__text">${s.text}</p>
+          </div>
+        </div>
       `;
       resultEl.style.animation = 'none';
       resultEl.offsetHeight; // reflow
@@ -494,8 +529,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (lastTrigger) lastTrigger.focus();
   }
 
-  document.querySelectorAll('[data-lightbox-src]').forEach(btn => {
-    btn.addEventListener('click', () => openLightbox(btn));
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-lightbox-src]');
+    if (trigger) openLightbox(trigger);
   });
 
   if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
