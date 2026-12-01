@@ -6,9 +6,9 @@
 document.addEventListener('DOMContentLoaded', () => {
 
   /* ── 1. Navigation ── */
-  const nav       = document.getElementById('nav');
+  const nav = document.getElementById('nav');
   const navToggle = document.getElementById('navToggle');
-  const navLinks  = document.getElementById('navLinks');
+  const navLinks = document.getElementById('navLinks');
 
   // Scroll shadow
   if (nav) {
@@ -41,11 +41,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const p = document.createElement('div');
       p.className = 'particle';
       const size = 4 + Math.random() * 10;
-      p.style.width  = size + 'px';
+      p.style.width = size + 'px';
       p.style.height = size + 'px';
-      p.style.left   = Math.random() * 100 + '%';
-      p.style.top    = Math.random() * 100 + '%';
-      p.style.animationDelay    = (Math.random() * 4) + 's';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = Math.random() * 100 + '%';
+      p.style.animationDelay = (Math.random() * 4) + 's';
       p.style.animationDuration = (3 + Math.random() * 3) + 's';
       heroParticles.appendChild(p);
     }
@@ -91,7 +91,98 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('hashchange', () => setTimeout(revealVisible, 120));
   }
 
-  /* ── 4. Function flow (Sistem Saraf) ── */
+  /* ── 4. Sistem Saraf visual explorer & Function flow ── */
+  const sarafData = [
+    {
+      badge: '🧠 Sistem Saraf Pusat',
+      title: 'Otak',
+      lightboxTitle: 'Anatomi & Fungsi Bagian Otak Manusia',
+      image: 'saraf-otak.jpg',
+      alt: 'Diagram anatomi bagian dan fungsi otak manusia',
+      desc: 'Pusat pengolahan informasi dan koordinasi seluruh tubuh. Terdiri atas otak besar (serebrum), otak kecil (serebelum), dan batang otak.',
+      points: [
+        'Menerima dan memproses rangsangan',
+        'Mengatur gerakan sadar',
+        'Pusat memori dan emosi'
+      ],
+      example: 'Memutuskan mengangkat tangan saat guru bertanya.'
+    },
+    {
+      badge: '🦴 Sistem Saraf Pusat',
+      title: 'Sumsum Tulang Belakang',
+      lightboxTitle: 'Anatomi Sumsum Tulang Belakang',
+      image: 'saraf-sumsum.jpg',
+      alt: 'Ilustrasi anatomi sumsum tulang belakang dan akar saraf',
+      desc: 'Jalur utama penghantaran impuls saraf antara otak dan tubuh, sekaligus pusat kendali gerak refleks tertentu.',
+      points: [
+        'Menghantarkan sinyal dari dan ke otak',
+        'Pusat refleks sederhana',
+        'Dilindungi oleh ruas-ruas tulang belakang'
+      ],
+      example: 'Menarik tangan saat menyentuh benda panas — refleks tanpa menunggu otak.'
+    },
+    {
+      badge: '⚡ Sistem Saraf Tepi',
+      title: 'Saraf Tepi',
+      lightboxTitle: 'Diagram Sistem Saraf Tepi (Simpatik & Parasimpatik)',
+      image: 'saraf-tepi.jpg',
+      alt: 'Diagram sistem saraf tepi simpatik dan parasimpatik',
+      desc: 'Jaringan saraf yang menghubungkan sistem saraf pusat (otak dan sumsum tulang belakang) dengan seluruh bagian tubuh, termasuk sistem saraf otonom (simpatik & parasimpatik).',
+      points: [
+        'Saraf sensorik: membawa rangsangan ke SSP',
+        'Saraf motorik: membawa perintah ke efektor',
+        'Menjangkau seluruh organ dan otot'
+      ],
+      example: 'Kulit jari merasakan sentuhan lalu mengirim sinyal ke otak.'
+    }
+  ];
+
+  const sarafBtns = document.querySelectorAll('.saraf-btn');
+  const sarafDetail = document.getElementById('sarafDetail');
+  sarafBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      sarafBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+
+      const idx = parseInt(btn.dataset.saraf, 10);
+      const item = sarafData[idx];
+      if (!item || !sarafDetail) return;
+
+      const listHtml = item.points.map(p => `<li>${p}</li>`).join('');
+      sarafDetail.innerHTML = `
+        <div class="saraf-detail__grid">
+          <button
+            type="button"
+            class="saraf-detail__media"
+            data-lightbox-src="${item.image}"
+            data-lightbox-title="${item.lightboxTitle}"
+            aria-label="Perbesar gambar anatomi ${item.title}"
+          >
+            <img src="${item.image}" alt="${item.alt}">
+            <span class="saraf-detail__zoom" aria-hidden="true">🔍 Perbesar</span>
+          </button>
+
+          <div class="saraf-detail__body">
+            <span class="saraf-detail__badge">${item.badge}</span>
+            <h3 class="saraf-detail__title">${item.title}</h3>
+            <p class="saraf-detail__desc">${item.desc}</p>
+            <ul class="card__list">${listHtml}</ul>
+            <div class="card__example">
+              <strong>Contoh:</strong> ${item.example}
+            </div>
+          </div>
+        </div>
+      `;
+      sarafDetail.style.animation = 'none';
+      sarafDetail.offsetHeight;
+      sarafDetail.style.animation = 'fadeSlide .32s ease';
+    });
+  });
+
   document.querySelectorAll('.function-step').forEach(step => {
     step.addEventListener('click', () => {
       document.querySelectorAll('.function-step').forEach(s =>
@@ -102,16 +193,16 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ── 5. Arm collab demo (Sistem Gerak) ── */
-  const collabBtn          = document.getElementById('collabBtn');
-  const armStage           = document.getElementById('collabVisual');
-  const armDiagram         = document.getElementById('armDiagram');
-  const armStateLabel      = document.getElementById('armStateLabel');
-  const bisepStatus        = document.getElementById('bisepStatus');
-  const trisepStatus       = document.getElementById('trisepStatus');
-  const bisepStatusMobile  = document.getElementById('bisepStatusMobile');
+  const collabBtn = document.getElementById('collabBtn');
+  const armStage = document.getElementById('collabVisual');
+  const armDiagram = document.getElementById('armDiagram');
+  const armStateLabel = document.getElementById('armStateLabel');
+  const bisepStatus = document.getElementById('bisepStatus');
+  const trisepStatus = document.getElementById('trisepStatus');
+  const bisepStatusMobile = document.getElementById('bisepStatusMobile');
   const trisepStatusMobile = document.getElementById('trisepStatusMobile');
-  const collabMuscleStep   = document.getElementById('collabMuscleStep');
-  const collabSteps        = document.querySelectorAll('.collab-step');
+  const collabMuscleStep = document.getElementById('collabMuscleStep');
+  const collabSteps = document.querySelectorAll('.collab-step');
   let armBent = false;
   let stepTimers = [];
 
@@ -320,7 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const idx = parseInt(node.dataset.flow);
       const d = flowData[idx];
       document.getElementById('flowTitle').textContent = d.title;
-      document.getElementById('flowText').textContent  = d.text;
+      document.getElementById('flowText').textContent = d.text;
 
       const card = document.querySelector('.flow-detail__card');
       card.style.animation = 'none';
@@ -382,14 +473,14 @@ document.addEventListener('DOMContentLoaded', () => {
   let score = 0;
   let answered = false;
 
-  const quizEl        = document.getElementById('quiz');
-  const questionEl    = document.getElementById('quizQuestion');
-  const optionsEl     = document.getElementById('quizOptions');
-  const feedbackEl    = document.getElementById('quizFeedback');
-  const nextBtn       = document.getElementById('quizNext');
-  const progressBar   = document.getElementById('quizProgress');
-  const currentSpan   = document.getElementById('quizCurrent');
-  const resultEl      = document.getElementById('quizResult');
+  const quizEl = document.getElementById('quiz');
+  const questionEl = document.getElementById('quizQuestion');
+  const optionsEl = document.getElementById('quizOptions');
+  const feedbackEl = document.getElementById('quizFeedback');
+  const nextBtn = document.getElementById('quizNext');
+  const progressBar = document.getElementById('quizProgress');
+  const currentSpan = document.getElementById('quizCurrent');
+  const resultEl = document.getElementById('quizResult');
 
   function renderQuestion() {
     const q = quizQuestions[currentQuestion];
@@ -441,31 +532,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function showResult() {
     questionEl.style.display = 'none';
-    optionsEl.style.display  = 'none';
+    optionsEl.style.display = 'none';
     feedbackEl.style.display = 'none';
-    nextBtn.style.display    = 'none';
+    nextBtn.style.display = 'none';
     document.querySelector('.quiz__counter').style.display = 'none';
 
-    const iconEl  = document.getElementById('resultIcon');
+    const iconEl = document.getElementById('resultIcon');
     const titleEl = document.getElementById('resultTitle');
-    const textEl  = document.getElementById('resultText');
+    const textEl = document.getElementById('resultText');
     const scoreEl = document.getElementById('resultScore');
 
     scoreEl.textContent = score;
     resultEl.hidden = false;
 
     if (score === 5) {
-      iconEl.textContent  = '🏆';
+      iconEl.textContent = '🏆';
       titleEl.textContent = 'Sempurna!';
-      textEl.textContent  = 'Luar biasa! Kamu memahami hubungan sistem saraf dan gerak manusia dengan sangat baik.';
+      textEl.textContent = 'Luar biasa! Kamu memahami hubungan sistem saraf dan gerak manusia dengan sangat baik.';
     } else if (score >= 3) {
-      iconEl.textContent  = '🌟';
+      iconEl.textContent = '🌟';
       titleEl.textContent = 'Bagus!';
-      textEl.textContent  = 'Pemahamanmu sudah cukup baik. Coba pelajari lagi materi yang kurang tepat.';
+      textEl.textContent = 'Pemahamanmu sudah cukup baik. Coba pelajari lagi materi yang kurang tepat.';
     } else {
-      iconEl.textContent  = '📚';
+      iconEl.textContent = '📚';
       titleEl.textContent = 'Tetap Semangat!';
-      textEl.textContent  = 'Yuk pelajari kembali materi di atas lalu coba lagi kuisnya.';
+      textEl.textContent = 'Yuk pelajari kembali materi di atas lalu coba lagi kuisnya.';
     }
   }
 
@@ -486,9 +577,9 @@ document.addEventListener('DOMContentLoaded', () => {
         score = 0;
         resultEl.hidden = true;
         questionEl.style.display = '';
-        optionsEl.style.display  = '';
+        optionsEl.style.display = '';
         feedbackEl.style.display = '';
-        nextBtn.style.display    = '';
+        nextBtn.style.display = '';
         document.querySelector('.quiz__counter').style.display = '';
         renderQuestion();
       });
@@ -499,17 +590,17 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ── 9. Hero Image Lightbox ── */
-  const lightbox         = document.getElementById('lightbox');
-  const lightboxImg      = document.getElementById('lightboxImg');
-  const lightboxTitle    = document.getElementById('lightboxTitle');
-  const lightboxClose    = document.getElementById('lightboxClose');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxTitle = document.getElementById('lightboxTitle');
+  const lightboxClose = document.getElementById('lightboxClose');
   const lightboxBackdrop = document.getElementById('lightboxBackdrop');
-  let lastTrigger        = null;
+  let lastTrigger = null;
 
   function openLightbox(trigger) {
-    const src   = trigger.dataset.lightboxSrc;
+    const src = trigger.dataset.lightboxSrc;
     const title = trigger.dataset.lightboxTitle || 'Diagram Anatomi';
-    const img   = trigger.querySelector('img');
+    const img = trigger.querySelector('img');
     if (!src || !lightbox) return;
 
     lastTrigger = trigger;
