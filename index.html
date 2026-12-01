@@ -575,26 +575,76 @@
         <!-- Interactive scenario -->
         <div class="interactive-box interactive-box--scenario" data-reveal>
           <h3 class="interactive-box__title">🎮 Pilih Skenario — Sadar atau Refleks?</h3>
+          <p class="scenario-picker__subtitle">
+            Pilih salah satu kejadian nyata di bawah untuk melihat apakah termasuk gerak sadar atau gerak refleks beserta alur kerjanya.
+          </p>
           <div class="scenario-picker">
-            <button class="scenario-btn" data-scenario="0">
-              <span class="scenario-btn__emoji">✋</span>
-              <span class="scenario-btn__text">Mengambil buku di rak</span>
+            <button type="button" class="scenario-btn" data-scenario="0" aria-pressed="false">
+              <span class="scenario-btn__media">
+                <img
+                  src="skenario-buku.jpg"
+                  alt="Anak meraih buku di rak perpustakaan"
+                  class="scenario-btn__img scenario-btn__img--buku"
+                  loading="lazy"
+                >
+                <span class="scenario-btn__check" aria-hidden="true">✓ Dipilih</span>
+              </span>
+              <span class="scenario-btn__body">
+                <span class="scenario-btn__text">Mengambil buku di rak</span>
+                <span class="scenario-btn__cta">Lihat penjelasan →</span>
+              </span>
             </button>
-            <button class="scenario-btn" data-scenario="1">
-              <span class="scenario-btn__emoji">🔥</span>
-              <span class="scenario-btn__text">Menyentuh wajan panas</span>
+
+            <button type="button" class="scenario-btn" data-scenario="1" aria-pressed="false">
+              <span class="scenario-btn__media">
+                <img
+                  src="skenario-wajan.jpg"
+                  alt="Luka bakar ringan pada tangan akibat menyentuh wajan panas"
+                  class="scenario-btn__img scenario-btn__img--wajan"
+                  loading="lazy"
+                >
+                <span class="scenario-btn__check" aria-hidden="true">✓ Dipilih</span>
+              </span>
+              <span class="scenario-btn__body">
+                <span class="scenario-btn__text">Menyentuh wajan panas</span>
+                <span class="scenario-btn__cta">Lihat penjelasan →</span>
+              </span>
             </button>
-            <button class="scenario-btn" data-scenario="2">
-              <span class="scenario-btn__emoji">⚽</span>
-              <span class="scenario-btn__text">Menendang bola</span>
+
+            <button type="button" class="scenario-btn" data-scenario="2" aria-pressed="false">
+              <span class="scenario-btn__media">
+                <img
+                  src="skenario-bola.jpg"
+                  alt="Pemain sepak bola menendang bola di lapangan"
+                  class="scenario-btn__img scenario-btn__img--bola"
+                  loading="lazy"
+                >
+                <span class="scenario-btn__check" aria-hidden="true">✓ Dipilih</span>
+              </span>
+              <span class="scenario-btn__body">
+                <span class="scenario-btn__text">Menendang bola</span>
+                <span class="scenario-btn__cta">Lihat penjelasan →</span>
+              </span>
             </button>
-            <button class="scenario-btn" data-scenario="3">
-              <span class="scenario-btn__emoji">👁️</span>
-              <span class="scenario-btn__text">Pupil mengecil di cahaya terang</span>
+
+            <button type="button" class="scenario-btn" data-scenario="3" aria-pressed="false">
+              <span class="scenario-btn__media scenario-btn__media--pupil">
+                <img
+                  src="skenario-pupil.jpg"
+                  alt="Perbandingan pupil mata mengecil saat cahaya terang dan melebar saat gelap"
+                  class="scenario-btn__img scenario-btn__img--pupil"
+                  loading="lazy"
+                >
+                <span class="scenario-btn__check" aria-hidden="true">✓ Dipilih</span>
+              </span>
+              <span class="scenario-btn__body">
+                <span class="scenario-btn__text">Pupil mengecil di cahaya terang</span>
+                <span class="scenario-btn__cta">Lihat penjelasan →</span>
+              </span>
             </button>
           </div>
           <div class="scenario-result" id="scenarioResult">
-            <p class="scenario-result__hint">👆 Pilih skenario di atas untuk melihat penjelasannya</p>
+            <p class="scenario-result__hint">👆 Pilih salah satu gambar skenario di atas untuk melihat penjelasannya</p>
           </div>
         </div>
       </div>
