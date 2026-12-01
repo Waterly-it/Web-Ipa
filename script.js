@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   ];
 
-  const sarafBtns = document.querySelectorAll('.saraf-btn');
+  const sarafBtns = document.querySelectorAll('.saraf-btn[data-saraf]');
   const sarafDetail = document.getElementById('sarafDetail');
   sarafBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -192,7 +192,101 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* ── 5. Arm collab demo (Sistem Gerak) ── */
+  /* ── 5. Sistem Gerak visual explorer & Arm collab demo ── */
+  const gerakData = [
+    {
+      badge: '🦴 Alat Gerak Pasif',
+      title: 'Tulang',
+      lightboxTitle: 'Bagian-Bagian Rangka & Tulang Manusia',
+      image: 'gerak-tulang.jpg',
+      alt: 'Diagram bagian-bagian rangka tulang manusia',
+      desc: 'Rangka tubuh yang menopang, melindungi organ vital, dan menjadi tempat melekatnya otot.',
+      stats: [
+        { label: 'Jumlah', value: '206 tulang' },
+        { label: 'Fungsi', value: 'Penopang & pelindung' }
+      ],
+      example: 'Tulang tengkorak melindungi otak, tulang rusuk melindungi jantung dan paru.'
+    },
+    {
+      badge: '🔗 Penghubung Tulang',
+      title: 'Sendi',
+      lightboxTitle: 'Jenis-Jenis Sendi Gerak (Diarthrosis) Manusia',
+      image: 'gerak-sendi.jpg',
+      alt: 'Diagram jenis-jenis sendi gerak diarthrosis pada manusia',
+      desc: 'Penghubung antar tulang yang memungkinkan gerakan tertentu. Setiap sendi memiliki jangkauan gerak yang berbeda.',
+      stats: [
+        { label: 'Pelumas', value: 'Cairan sinovial' },
+        { label: 'Jenis', value: 'Engsel, peluru, putar, pelana' }
+      ],
+      example: 'Sendi lutut (engsel) untuk menekuk kaki, sendi bahu (peluru) untuk memutar lengan.'
+    },
+    {
+      badge: '💪 Alat Gerak Aktif',
+      title: 'Otot',
+      lightboxTitle: 'Anatomi Otot-Otot Utama Tubuh Manusia',
+      image: 'gerak-otot.jpg',
+      alt: 'Diagram anatomi otot-otot utama tubuh manusia',
+      desc: 'Penggerak utama tubuh — berkontraksi dan relaksasi untuk menghasilkan gerakan pada tulang melalui sendi.',
+      stats: [
+        { label: 'Jumlah', value: '600+ otot' },
+        { label: 'Jenis', value: 'Lurik, polos, jantung' }
+      ],
+      example: 'Otot bisep berkontraksi untuk menekuk lengan, otot trisep relaksasi.'
+    }
+  ];
+
+  const gerakBtns = document.querySelectorAll('.gerak-btn[data-gerak]');
+  const gerakDetail = document.getElementById('gerakDetail');
+  gerakBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      gerakBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+
+      const idx = parseInt(btn.dataset.gerak, 10);
+      const item = gerakData[idx];
+      if (!item || !gerakDetail) return;
+
+      const statsHtml = item.stats.map(st => `
+        <div class="detail-item">
+          <span class="detail-item__label">${st.label}</span>
+          <span class="detail-item__value">${st.value}</span>
+        </div>
+      `).join('');
+
+      gerakDetail.innerHTML = `
+        <div class="saraf-detail__grid">
+          <button
+            type="button"
+            class="saraf-detail__media"
+            data-lightbox-src="${item.image}"
+            data-lightbox-title="${item.lightboxTitle}"
+            aria-label="Perbesar gambar anatomi ${item.title}"
+          >
+            <img src="${item.image}" alt="${item.alt}">
+            <span class="saraf-detail__zoom" aria-hidden="true">🔍 Perbesar</span>
+          </button>
+
+          <div class="saraf-detail__body">
+            <span class="saraf-detail__badge">${item.badge}</span>
+            <h3 class="saraf-detail__title">${item.title}</h3>
+            <p class="saraf-detail__desc">${item.desc}</p>
+            <div class="card__detail">${statsHtml}</div>
+            <div class="card__example">
+              <strong>Contoh:</strong> ${item.example}
+            </div>
+          </div>
+        </div>
+      `;
+      gerakDetail.style.animation = 'none';
+      gerakDetail.offsetHeight;
+      gerakDetail.style.animation = 'fadeSlide .32s ease';
+    });
+  });
+
   const collabBtn = document.getElementById('collabBtn');
   const armStage = document.getElementById('collabVisual');
   const armDiagram = document.getElementById('armDiagram');
