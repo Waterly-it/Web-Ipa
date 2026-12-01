@@ -1193,10 +1193,26 @@
     z-index: 5;
   }
 
+  .arm-arc-group {
+    transition: opacity .35s ease;
+  }
+
+  .arm-arc-group--down {
+    opacity: 0;
+  }
+
+  .arm-diagram.bent .arm-arc-group--up {
+    opacity: 0;
+  }
+
+  .arm-diagram.bent .arm-arc-group--down {
+    opacity: 1;
+  }
+
   .arm-arc {
     fill: none;
     stroke: var(--accent-lt);
-    stroke-width: 2;
+    stroke-width: 2.2;
     stroke-linecap: round;
     stroke-linejoin: round;
     transition: stroke .45s ease, opacity .45s ease;
@@ -1204,11 +1220,11 @@
 
   .arm-arc--track {
     stroke-dasharray: 5 5;
-    opacity: .75;
+    opacity: .85;
   }
 
   .arm-arc--arrow {
-    opacity: .85;
+    opacity: .95;
   }
 
   .arm-diagram.bent .arm-arc {
