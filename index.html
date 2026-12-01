@@ -341,9 +341,15 @@
                 aria-label="Simulasi interaktif kerja otot dan tulang lengan. Klik untuk menekuk atau meluruskan lengan.">
                 <!-- Anatomical guides & SVG leader lines -->
                 <svg class="arm-diagram__guides" viewBox="0 0 820 430" preserveAspectRatio="none" aria-hidden="true">
-                  <!-- Motion arc showing elbow hinge sweep -->
-                  <path class="arm-arc arm-arc--track" d="M 550 266 A 82 82 0 0 0 511 196" />
-                  <path class="arm-arc arm-arc--arrow" d="M 518 190 L 509 196 L 516 205" />
+                  <!-- Motion arc showing elbow hinge direction (up when straight, down when bent) -->
+                  <g class="arm-arc-group arm-arc-group--up">
+                    <path class="arm-arc arm-arc--track" d="M 560 240 A 96 96 0 0 0 524 188" />
+                    <path class="arm-arc arm-arc--arrow" d="M 535 189 L 524 188 L 528 198" />
+                  </g>
+                  <g class="arm-arc-group arm-arc-group--down">
+                    <path class="arm-arc arm-arc--track" d="M 539 202 A 96 96 0 0 1 563 256" />
+                    <path class="arm-arc arm-arc--arrow" d="M 556 248 L 563 256 L 568 246" />
+                  </g>
 
                   <!-- Desktop callout leader lines -->
                   <g class="arm-leaders">
