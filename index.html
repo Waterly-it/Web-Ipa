@@ -658,55 +658,102 @@
 
         <!-- Interactive diagram -->
         <div class="flow-diagram" data-reveal>
-          <div class="flow-diagram__track">
-            <button class="flow-node flow-node--active" data-flow="0">
-              <span class="flow-node__icon">👁️</span>
+          <div class="flow-diagram__track" role="tablist" aria-label="Tahapan alur gerak manusia">
+            <button type="button" class="flow-node flow-node--active" data-flow="0" role="tab" aria-selected="true">
+              <span class="flow-node__thumb">
+                <span class="flow-node__num">1</span>
+                <img src="alur-rangsangan.jpg" alt="Ilustrasi rangsangan stimulus menyentuh duri kaktus">
+              </span>
               <span class="flow-node__label">Rangsangan</span>
             </button>
-            <div class="flow-line">
+            <div class="flow-line" aria-hidden="true">
               <div class="flow-line__pulse"></div>
             </div>
-            <button class="flow-node" data-flow="1">
-              <span class="flow-node__icon">🔌</span>
+            <button type="button" class="flow-node" data-flow="1" role="tab" aria-selected="false">
+              <span class="flow-node__thumb flow-node__thumb--photo">
+                <span class="flow-node__num">2</span>
+                <img src="alur-reseptor.jpg" alt="Foto mata manusia sebagai organ reseptor cahaya">
+              </span>
               <span class="flow-node__label">Reseptor</span>
             </button>
-            <div class="flow-line">
+            <div class="flow-line" aria-hidden="true">
               <div class="flow-line__pulse"></div>
             </div>
-            <button class="flow-node" data-flow="2">
-              <span class="flow-node__icon">⚡</span>
+            <button type="button" class="flow-node" data-flow="2" role="tab" aria-selected="false">
+              <span class="flow-node__thumb">
+                <span class="flow-node__num">3</span>
+                <img src="alur-sensorik.jpg" alt="Diagram saraf aferen membawa sinyal dari kulit ke sumsum tulang belakang">
+              </span>
               <span class="flow-node__label">Saraf Sensorik</span>
             </button>
-            <div class="flow-line">
+            <div class="flow-line" aria-hidden="true">
               <div class="flow-line__pulse"></div>
             </div>
-            <button class="flow-node" data-flow="3">
-              <span class="flow-node__icon">🧠</span>
+            <button type="button" class="flow-node" data-flow="3" role="tab" aria-selected="false">
+              <span class="flow-node__thumb">
+                <span class="flow-node__num">4</span>
+                <img src="alur-pusat.jpg" alt="Diagram anatomi otak sebagai pusat pengolahan saraf">
+              </span>
               <span class="flow-node__label">Pusat Saraf</span>
             </button>
-            <div class="flow-line">
+            <div class="flow-line" aria-hidden="true">
               <div class="flow-line__pulse"></div>
             </div>
-            <button class="flow-node" data-flow="4">
-              <span class="flow-node__icon">🔗</span>
+            <button type="button" class="flow-node" data-flow="4" role="tab" aria-selected="false">
+              <span class="flow-node__thumb">
+                <span class="flow-node__num">5</span>
+                <img src="alur-motorik.webp" alt="Diagram neuron motorik multipolar dan neuron sensorik">
+              </span>
               <span class="flow-node__label">Saraf Motorik</span>
             </button>
-            <div class="flow-line">
+            <div class="flow-line" aria-hidden="true">
               <div class="flow-line__pulse"></div>
             </div>
-            <button class="flow-node" data-flow="5">
-              <span class="flow-node__icon">💪</span>
+            <button type="button" class="flow-node" data-flow="5" role="tab" aria-selected="false">
+              <span class="flow-node__thumb">
+                <span class="flow-node__num">6</span>
+                <img src="alur-rangsangan.jpg" alt="Diagram organ efektor otot lengan menarik tangan menjauhi stimulus">
+              </span>
               <span class="flow-node__label">Efektor</span>
             </button>
           </div>
-          <div class="flow-detail" id="flowDetail">
-            <div class="flow-detail__card">
-              <h4 class="flow-detail__title" id="flowTitle">Rangsangan (Stimulus)</h4>
-              <p class="flow-detail__text" id="flowText">
-                Perubahan di lingkungan yang dapat dideteksi oleh tubuh.
-                Contoh: cahaya matahari, suara bel, sentuhan benda panas, bau makanan, rasa manis.
-                Rangsangan bisa berasal dari luar tubuh (eksternal) maupun dari dalam tubuh (internal).
-              </p>
+
+          <div class="flow-detail" id="flowDetail" role="tabpanel">
+            <div class="flow-detail__card" id="flowCard">
+              <div class="flow-detail__grid">
+                <button
+                  type="button"
+                  class="flow-detail__media"
+                  id="flowMediaBtn"
+                  data-lightbox-src="alur-rangsangan.jpg"
+                  data-lightbox-title="Tahap 1: Rangsangan (Stimulus) pada Lengkung Refleks"
+                  aria-label="Perbesar gambar ilustrasi Rangsangan (Stimulus)"
+                >
+                  <img
+                    src="alur-rangsangan.jpg"
+                    alt="Diagram lengkung refleks menunjukkan rangsangan duri kaktus menyentuh ujung jari"
+                    id="flowImg"
+                  >
+                  <span class="flow-detail__zoom" aria-hidden="true">🔍 Perbesar</span>
+                </button>
+
+                <div class="flow-detail__body">
+                  <span class="flow-detail__step" id="flowStep">Tahap 1 dari 6 · Stimulus</span>
+                  <h4 class="flow-detail__title" id="flowTitle">Rangsangan (Stimulus)</h4>
+                  <p class="flow-detail__text" id="flowText">
+                    Perubahan di lingkungan yang dapat dideteksi oleh tubuh.
+                    Contoh: cahaya matahari, suara bel, sentuhan benda panas, bau makanan, rasa manis.
+                    Rangsangan bisa berasal dari luar tubuh (eksternal) maupun dari dalam tubuh (internal seperti rasa lapar).
+                  </p>
+                  <div class="flow-detail__note" id="flowNote">
+                    <strong>Contoh pada gambar:</strong> Duri kaktus yang menyentuh ujung jari bertindak sebagai <em>Stimulus</em> (rangsangan nyeri) yang langsung memicu sinyal saraf.
+                  </div>
+                  <div class="flow-detail__nav">
+                    <button type="button" class="flow-nav-btn" id="flowPrev" disabled>← Sebelumnya</button>
+                    <button type="button" class="flow-nav-btn flow-nav-btn--next" id="flowNext">Tahap Berikutnya →</button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
