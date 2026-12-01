@@ -1507,59 +1507,230 @@
   }
 
   /* ── Scenario picker ── */
+  .interactive-box--scenario .interactive-box__title {
+    margin-bottom: 10px;
+  }
+
+  .scenario-picker__subtitle {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 24px;
+    font-size: .9375rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
   .scenario-picker {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
     margin-bottom: 20px;
+    align-items: stretch;
   }
 
   .scenario-btn {
     display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 16px 20px;
+    flex-direction: column;
+    padding: 0;
     background: var(--bg-white);
     border: 2px solid var(--border);
     border-radius: var(--radius);
+    overflow: hidden;
     cursor: pointer;
     font-family: var(--font);
-    font-size: .9375rem;
-    font-weight: 500;
-    color: var(--ink-soft);
-    transition: all var(--transition);
+    color: var(--ink);
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
     text-align: left;
+    height: 100%;
   }
 
   .scenario-btn:hover {
     border-color: var(--accent-lt);
-    background: var(--surface-2);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .scenario-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 
   .scenario-btn.active {
     border-color: var(--accent);
-    background: var(--surface-2);
-    color: var(--ink);
-    box-shadow: 0 0 0 3px rgba(91, 140, 111, .1);
+    box-shadow: 0 0 0 3px rgba(91, 140, 111, .16), var(--shadow-md);
   }
 
-  .scenario-btn__emoji {
-    font-size: 1.5rem;
+  .scenario-btn__media {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--surface);
+    flex-shrink: 0;
+  }
+
+  .scenario-btn__media--pupil {
+    background: linear-gradient(90deg, #DFDFDF 0% 50%, #0F0E0C 50% 100%);
+  }
+
+  .scenario-btn__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s cubic-bezier(.4, 0, .2, 1);
+  }
+
+  .scenario-btn:hover .scenario-btn__img {
+    transform: scale(1.05);
+  }
+
+  /* Per-photo framing so every real scene stays clear and centered */
+  .scenario-btn__img--buku {
+    object-position: center 16%;
+  }
+
+  .scenario-btn__img--wajan {
+    object-position: center 42%;
+  }
+
+  .scenario-btn__img--bola {
+    object-position: 58% 35%;
+  }
+
+  .scenario-btn__img--pupil {
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .scenario-btn__check {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 3px 9px;
+    border-radius: 100px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: .6875rem;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(44, 62, 53, .22);
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity var(--transition), transform var(--transition);
+    pointer-events: none;
+  }
+
+  .scenario-btn.active .scenario-btn__check {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .scenario-btn__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 14px 16px;
+    flex: 1;
+  }
+
+  .scenario-btn__text {
+    font-size: .9375rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  .scenario-btn__cta {
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--accent);
+    transition: color var(--transition);
+  }
+
+  .scenario-btn.active .scenario-btn__cta {
+    color: var(--accent-dk);
   }
 
   .scenario-result {
     background: var(--bg-white);
+    border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 24px;
     min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     transition: all var(--transition);
+  }
+
+  .scenario-result--filled {
+    display: block;
   }
 
   .scenario-result__hint {
     text-align: center;
     color: var(--ink-muted);
     font-size: .9375rem;
+  }
+
+  .scenario-result__grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 290px) minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+  }
+
+  .scenario-result__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    padding: 0;
+    cursor: zoom-in;
+    display: block;
+    appearance: none;
+  }
+
+  .scenario-result__media--pupil {
+    background: linear-gradient(90deg, #DFDFDF 0% 50%, #0F0E0C 50% 100%);
+  }
+
+  .scenario-result__media img {
+    width: 100%;
+    height: 100%;
+    transition: transform .35s cubic-bezier(.4, 0, .2, 1);
+  }
+
+  .scenario-result__media:hover img,
+  .scenario-result__media:focus-visible img {
+    transform: scale(1.04);
+  }
+
+  .scenario-result__media:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .scenario-result__zoom {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    background: rgba(44, 62, 53, .78);
+    color: #FFFFFF;
+    font-size: .6875rem;
+    font-weight: 600;
+    pointer-events: none;
+  }
+
+  .scenario-result__body {
+    min-width: 0;
   }
 
   .scenario-result__type {
@@ -2060,6 +2231,10 @@
     .hero__frame {
       height: 280px;
     }
+
+    .scenario-picker {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (max-width: 900px) {
@@ -2088,8 +2263,9 @@
       flex-direction: column;
     }
 
-    .scenario-picker {
+    .scenario-result__grid {
       grid-template-columns: 1fr;
+      gap: 16px;
     }
 
     .flow-diagram__track {
@@ -2220,6 +2396,15 @@
 
     .interactive-box {
       padding: 24px 20px;
+    }
+
+    .scenario-picker {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .scenario-result {
+      padding: 18px;
     }
 
     .quiz {
