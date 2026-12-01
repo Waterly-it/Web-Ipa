@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Digital Human Body Explorer — Sistem Saraf & Gerak Manusia</title>
-  <meta name="description" content="Media edukasi digital interaktif untuk memahami hubungan sistem saraf dan gerak pada manusia. SMK Raden Umar Said Kudus — Kelas X PPLG.">
+  <meta name="description"
+    content="Media edukasi digital interaktif untuk memahami hubungan sistem saraf dan gerak pada manusia. SMK Raden Umar Said Kudus — Kelas X PPLG.">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <!-- ─── NAVIGATION ─── -->
@@ -63,19 +66,12 @@
               </span>
               <a href="#saraf" class="hero__card-link">Materi →</a>
             </div>
-            <button
-              type="button"
-              class="hero__frame"
-              data-lightbox-src="sistem-saraf.jpg"
+            <button type="button" class="hero__frame" data-lightbox-src="sistem-saraf.jpg"
               data-lightbox-title="Anatomi Sistem Saraf Manusia"
-              aria-label="Perbesar gambar anatomi Sistem Saraf Manusia"
-            >
-              <img
-                src="sistem-saraf.jpg"
+              aria-label="Perbesar gambar anatomi Sistem Saraf Manusia">
+              <img src="sistem-saraf.jpg"
                 alt="Diagram anatomi sistem saraf manusia meliputi otak, sumsum tulang belakang, dan jaringan saraf tepi"
-                width="330"
-                height="367"
-              >
+                width="330" height="367">
               <span class="hero__zoom-hint" aria-hidden="true">🔍 Perbesar</span>
             </button>
           </figure>
@@ -89,19 +85,11 @@
               </span>
               <a href="#gerak" class="hero__card-link">Materi →</a>
             </div>
-            <button
-              type="button"
-              class="hero__frame"
-              data-lightbox-src="sistem-gerak.jpg"
+            <button type="button" class="hero__frame" data-lightbox-src="sistem-gerak.jpg"
               data-lightbox-title="Anatomi Rangka & Sistem Gerak Manusia"
-              aria-label="Perbesar gambar anatomi Rangka dan Sistem Gerak Manusia"
-            >
-              <img
-                src="sistem-gerak.jpg"
-                alt="Diagram rangka manusia dari tengkorak hingga tulang pergelangan kaki"
-                width="462"
-                height="353"
-              >
+              aria-label="Perbesar gambar anatomi Rangka dan Sistem Gerak Manusia">
+              <img src="sistem-gerak.jpg" alt="Diagram rangka manusia dari tengkorak hingga tulang pergelangan kaki"
+                width="462" height="353">
               <span class="hero__zoom-hint" aria-hidden="true">🔍 Perbesar</span>
             </button>
           </figure>
@@ -128,60 +116,75 @@
           </p>
         </div>
 
-        <div class="cards cards--three">
-          <!-- Card: Otak -->
-          <article class="card" data-reveal>
-            <div class="card__icon">🧠</div>
-            <h3 class="card__title">Otak</h3>
-            <p class="card__desc">
-              Pusat pengolahan informasi dan koordinasi seluruh tubuh.
-              Terdiri atas otak besar (serebrum), otak kecil (serebelum), dan batang otak.
-            </p>
-            <ul class="card__list">
-              <li>Menerima dan memproses rangsangan</li>
-              <li>Mengatur gerakan sadar</li>
-              <li>Pusat memori dan emosi</li>
-            </ul>
-            <div class="card__example">
-              <strong>Contoh:</strong> Memutuskan mengangkat tangan saat guru bertanya.
-            </div>
-          </article>
+        <!-- Interactive Visual Explorer: Sistem Saraf -->
+        <div class="saraf-explorer" data-reveal>
+          <div class="saraf-picker" role="tablist" aria-label="Pilih bagian sistem saraf manusia">
+            <button type="button" class="saraf-btn active" data-saraf="0" role="tab" aria-selected="true">
+              <span class="saraf-btn__media">
+                <img src="saraf-otak.jpg" alt="Diagram anatomi bagian dan fungsi otak manusia" class="saraf-btn__img">
+                <span class="saraf-btn__check" aria-hidden="true">✓</span>
+              </span>
+              <span class="saraf-btn__body">
+                <span class="saraf-btn__tag">01 · Saraf Pusat</span>
+                <span class="saraf-btn__title">Otak</span>
+                <span class="saraf-btn__sub">Pusat koordinasi &amp; memori</span>
+              </span>
+            </button>
 
-          <!-- Card: Sumsum Tulang Belakang -->
-          <article class="card" data-reveal>
-            <div class="card__icon">🦴</div>
-            <h3 class="card__title">Sumsum Tulang Belakang</h3>
-            <p class="card__desc">
-              Jalur utama penghantaran impuls saraf antara otak dan tubuh,
-              sekaligus pusat kendali gerak refleks tertentu.
-            </p>
-            <ul class="card__list">
-              <li>Menghantarkan sinyal dari dan ke otak</li>
-              <li>Pusat refleks sederhana</li>
-              <li>Dilindungi oleh ruas-ruas tulang belakang</li>
-            </ul>
-            <div class="card__example">
-              <strong>Contoh:</strong> Menarik tangan saat menyentuh benda panas — refleks tanpa menunggu otak.
-            </div>
-          </article>
+            <button type="button" class="saraf-btn" data-saraf="1" role="tab" aria-selected="false">
+              <span class="saraf-btn__media">
+                <img src="saraf-sumsum.jpg" alt="Ilustrasi anatomi sumsum tulang belakang dan akar saraf"
+                  class="saraf-btn__img">
+                <span class="saraf-btn__check" aria-hidden="true">✓</span>
+              </span>
+              <span class="saraf-btn__body">
+                <span class="saraf-btn__tag">02 · Saraf Pusat</span>
+                <span class="saraf-btn__title">Sumsum Tulang Belakang</span>
+                <span class="saraf-btn__sub">Jalur impuls &amp; pusat refleks</span>
+              </span>
+            </button>
 
-          <!-- Card: Saraf Tepi -->
-          <article class="card" data-reveal>
-            <div class="card__icon">⚡</div>
-            <h3 class="card__title">Saraf Tepi</h3>
-            <p class="card__desc">
-              Jaringan saraf yang menghubungkan sistem saraf pusat (otak dan sumsum tulang belakang)
-              dengan seluruh bagian tubuh.
-            </p>
-            <ul class="card__list">
-              <li>Saraf sensorik: membawa rangsangan ke SSP</li>
-              <li>Saraf motorik: membawa perintah ke efektor</li>
-              <li>Menjangkau seluruh organ dan otot</li>
-            </ul>
-            <div class="card__example">
-              <strong>Contoh:</strong> Kulit jari merasakan sentuhan lalu mengirim sinyal ke otak.
+            <button type="button" class="saraf-btn" data-saraf="2" role="tab" aria-selected="false">
+              <span class="saraf-btn__media">
+                <img src="saraf-tepi.jpg" alt="Diagram sistem saraf tepi simpatik dan parasimpatik"
+                  class="saraf-btn__img">
+                <span class="saraf-btn__check" aria-hidden="true">✓</span>
+              </span>
+              <span class="saraf-btn__body">
+                <span class="saraf-btn__tag">03 · Saraf Tepi</span>
+                <span class="saraf-btn__title">Saraf Tepi</span>
+                <span class="saraf-btn__sub">Sensorik, motorik &amp; otonom</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="saraf-detail" id="sarafDetail" role="tabpanel">
+            <div class="saraf-detail__grid">
+              <button type="button" class="saraf-detail__media" data-lightbox-src="saraf-otak.jpg"
+                data-lightbox-title="Anatomi & Fungsi Bagian Otak Manusia"
+                aria-label="Perbesar gambar anatomi Otak Manusia">
+                <img src="saraf-otak.jpg" alt="Diagram anatomi bagian dan fungsi otak manusia">
+                <span class="saraf-detail__zoom" aria-hidden="true">🔍 Perbesar</span>
+              </button>
+
+              <div class="saraf-detail__body">
+                <span class="saraf-detail__badge">🧠 Sistem Saraf Pusat</span>
+                <h3 class="saraf-detail__title">Otak</h3>
+                <p class="saraf-detail__desc">
+                  Pusat pengolahan informasi dan koordinasi seluruh tubuh.
+                  Terdiri atas otak besar (serebrum), otak kecil (serebelum), dan batang otak.
+                </p>
+                <ul class="card__list">
+                  <li>Menerima dan memproses rangsangan</li>
+                  <li>Mengatur gerakan sadar</li>
+                  <li>Pusat memori dan emosi</li>
+                </ul>
+                <div class="card__example">
+                  <strong>Contoh:</strong> Memutuskan mengangkat tangan saat guru bertanya.
+                </div>
+              </div>
             </div>
-          </article>
+          </div>
         </div>
 
         <!-- Interactive: Fungsi Sistem Saraf -->
@@ -273,7 +276,8 @@
               </div>
             </div>
             <div class="card__example">
-              <strong>Contoh:</strong> Sendi lutut (engsel) untuk menekuk kaki, sendi bahu (peluru) untuk memutar lengan.
+              <strong>Contoh:</strong> Sendi lutut (engsel) untuk menekuk kaki, sendi bahu (peluru) untuk memutar
+              lengan.
             </div>
           </article>
 
@@ -305,7 +309,8 @@
         <div class="interactive-box interactive-box--gerak" data-reveal>
           <h3 class="interactive-box__title">💡 Bagaimana Tulang, Sendi, dan Otot Bekerja Sama?</h3>
           <p class="collab-demo__subtitle">
-            Amati bagaimana otot bisep dan trisep bekerja secara berlawanan (antagonis) menggerakkan tulang lengan melalui sendi siku.
+            Amati bagaimana otot bisep dan trisep bekerja secara berlawanan (antagonis) menggerakkan tulang lengan
+            melalui sendi siku.
           </p>
           <div class="collab-demo">
             <button type="button" class="collab-demo__btn" id="collabBtn" aria-pressed="false">
@@ -329,7 +334,8 @@
                 </div>
               </div>
 
-              <div class="arm-diagram" id="armDiagram" role="button" tabindex="0" aria-label="Simulasi interaktif kerja otot dan tulang lengan. Klik untuk menekuk atau meluruskan lengan.">
+              <div class="arm-diagram" id="armDiagram" role="button" tabindex="0"
+                aria-label="Simulasi interaktif kerja otot dan tulang lengan. Klik untuk menekuk atau meluruskan lengan.">
                 <!-- Anatomical guides & SVG leader lines -->
                 <svg class="arm-diagram__guides" viewBox="0 0 820 430" preserveAspectRatio="none" aria-hidden="true">
                   <!-- Motion arc showing elbow hinge sweep -->
@@ -368,41 +374,25 @@
 
                 <!-- Anatomical illustration layers -->
                 <div class="arm-part arm-part--upper" id="armUpper">
-                  <img
-                    src="tulang-lengan-atas.png"
-                    alt="Ilustrasi Tulang Lengan Atas (Humerus)"
-                    class="arm-part__img arm-part__img--upper"
-                    draggable="false"
-                  >
+                  <img src="tulang-lengan-atas.png" alt="Ilustrasi Tulang Lengan Atas (Humerus)"
+                    class="arm-part__img arm-part__img--upper" draggable="false">
                 </div>
 
                 <div class="arm-part arm-part--lower-pivot" id="armLower">
                   <div class="arm-part__lower-bone">
-                    <img
-                      src="tulang-lengan-bawah.png"
-                      alt="Ilustrasi Tulang Lengan Bawah (Pengumpil dan Hasta)"
-                      class="arm-part__img arm-part__img--lower"
-                      draggable="false"
-                    >
+                    <img src="tulang-lengan-bawah.png" alt="Ilustrasi Tulang Lengan Bawah (Pengumpil dan Hasta)"
+                      class="arm-part__img arm-part__img--lower" draggable="false">
                   </div>
                 </div>
 
                 <div class="arm-part arm-part--bisep" id="bisep">
-                  <img
-                    src="otot-bisep.png"
-                    alt="Ilustrasi Otot Bisep"
-                    class="arm-part__img arm-part__img--bisep"
-                    draggable="false"
-                  >
+                  <img src="otot-bisep.png" alt="Ilustrasi Otot Bisep" class="arm-part__img arm-part__img--bisep"
+                    draggable="false">
                 </div>
 
                 <div class="arm-part arm-part--trisep" id="trisep">
-                  <img
-                    src="otot-trisep.png"
-                    alt="Ilustrasi Otot Trisep"
-                    class="arm-part__img arm-part__img--trisep"
-                    draggable="false"
-                  >
+                  <img src="otot-trisep.png" alt="Ilustrasi Otot Trisep" class="arm-part__img arm-part__img--trisep"
+                    draggable="false">
                 </div>
 
                 <div class="arm-part arm-part--joint" id="armJoint" aria-hidden="true">
@@ -413,7 +403,8 @@
                 <!-- Desktop callout labels -->
                 <div class="arm-callout arm-callout--bisep" data-part="bisep">
                   <span class="arm-callout__title">Otot Bisep</span>
-                  <span class="arm-callout__status arm-callout__status--relax" id="bisepStatus">Relaksasi · memanjang</span>
+                  <span class="arm-callout__status arm-callout__status--relax" id="bisepStatus">Relaksasi ·
+                    memanjang</span>
                 </div>
 
                 <div class="arm-callout arm-callout--upper" data-part="upper">
@@ -423,7 +414,8 @@
 
                 <div class="arm-callout arm-callout--trisep" data-part="trisep">
                   <span class="arm-callout__title">Otot Trisep</span>
-                  <span class="arm-callout__status arm-callout__status--contract" id="trisepStatus">Kontraksi · memendek</span>
+                  <span class="arm-callout__status arm-callout__status--contract" id="trisepStatus">Kontraksi ·
+                    memendek</span>
                 </div>
 
                 <div class="arm-callout arm-callout--joint" data-part="joint">
@@ -450,7 +442,8 @@
                   <span class="arm-mobile-legend__num">1</span>
                   <div>
                     <strong>Otot Bisep</strong>
-                    <span class="arm-mobile-legend__status arm-callout__status--relax" id="bisepStatusMobile">Relaksasi · memanjang</span>
+                    <span class="arm-mobile-legend__status arm-callout__status--relax" id="bisepStatusMobile">Relaksasi
+                      · memanjang</span>
                   </div>
                 </li>
                 <li>
@@ -464,7 +457,8 @@
                   <span class="arm-mobile-legend__num">3</span>
                   <div>
                     <strong>Otot Trisep</strong>
-                    <span class="arm-mobile-legend__status arm-callout__status--contract" id="trisepStatusMobile">Kontraksi · memendek</span>
+                    <span class="arm-mobile-legend__status arm-callout__status--contract"
+                      id="trisepStatusMobile">Kontraksi · memendek</span>
                   </div>
                 </li>
                 <li>
@@ -487,15 +481,18 @@
             <div class="collab-demo__steps" id="collabSteps">
               <div class="collab-step collab-step--active">
                 <span class="collab-step__icon">🦴</span>
-                <span class="collab-step__text"><strong>Tulang</strong> menjadi tuas penggerak (lengan atas &amp; lengan bawah)</span>
+                <span class="collab-step__text"><strong>Tulang</strong> menjadi tuas penggerak (lengan atas &amp; lengan
+                  bawah)</span>
               </div>
               <div class="collab-step">
                 <span class="collab-step__icon">🔗</span>
-                <span class="collab-step__text"><strong>Sendi siku</strong> menjadi titik engsel tempat lengan berputar</span>
+                <span class="collab-step__text"><strong>Sendi siku</strong> menjadi titik engsel tempat lengan
+                  berputar</span>
               </div>
               <div class="collab-step">
                 <span class="collab-step__icon">💪</span>
-                <span class="collab-step__text" id="collabMuscleStep"><strong>Saat lurus:</strong> otot trisep berkontraksi, otot bisep relaksasi</span>
+                <span class="collab-step__text" id="collabMuscleStep"><strong>Saat lurus:</strong> otot trisep
+                  berkontraksi, otot bisep relaksasi</span>
               </div>
             </div>
           </div>
@@ -576,17 +573,14 @@
         <div class="interactive-box interactive-box--scenario" data-reveal>
           <h3 class="interactive-box__title">🎮 Pilih Skenario — Sadar atau Refleks?</h3>
           <p class="scenario-picker__subtitle">
-            Pilih salah satu kejadian nyata di bawah untuk melihat apakah termasuk gerak sadar atau gerak refleks beserta alur kerjanya.
+            Pilih salah satu kejadian nyata di bawah untuk melihat apakah termasuk gerak sadar atau gerak refleks
+            beserta alur kerjanya.
           </p>
           <div class="scenario-picker">
             <button type="button" class="scenario-btn" data-scenario="0" aria-pressed="false">
               <span class="scenario-btn__media">
-                <img
-                  src="skenario-buku.jpg"
-                  alt="Anak meraih buku di rak perpustakaan"
-                  class="scenario-btn__img scenario-btn__img--buku"
-                  loading="lazy"
-                >
+                <img src="skenario-buku.jpg" alt="Anak meraih buku di rak perpustakaan"
+                  class="scenario-btn__img scenario-btn__img--buku" loading="lazy">
                 <span class="scenario-btn__check" aria-hidden="true">✓ Dipilih</span>
               </span>
               <span class="scenario-btn__body">
@@ -597,12 +591,8 @@
 
             <button type="button" class="scenario-btn" data-scenario="1" aria-pressed="false">
               <span class="scenario-btn__media">
-                <img
-                  src="skenario-wajan.jpg"
-                  alt="Luka bakar ringan pada tangan akibat menyentuh wajan panas"
-                  class="scenario-btn__img scenario-btn__img--wajan"
-                  loading="lazy"
-                >
+                <img src="skenario-wajan.jpg" alt="Luka bakar ringan pada tangan akibat menyentuh wajan panas"
+                  class="scenario-btn__img scenario-btn__img--wajan" loading="lazy">
                 <span class="scenario-btn__check" aria-hidden="true">✓ Dipilih</span>
               </span>
               <span class="scenario-btn__body">
@@ -613,12 +603,8 @@
 
             <button type="button" class="scenario-btn" data-scenario="2" aria-pressed="false">
               <span class="scenario-btn__media">
-                <img
-                  src="skenario-bola.jpg"
-                  alt="Pemain sepak bola menendang bola di lapangan"
-                  class="scenario-btn__img scenario-btn__img--bola"
-                  loading="lazy"
-                >
+                <img src="skenario-bola.jpg" alt="Pemain sepak bola menendang bola di lapangan"
+                  class="scenario-btn__img scenario-btn__img--bola" loading="lazy">
                 <span class="scenario-btn__check" aria-hidden="true">✓ Dipilih</span>
               </span>
               <span class="scenario-btn__body">
@@ -629,12 +615,9 @@
 
             <button type="button" class="scenario-btn" data-scenario="3" aria-pressed="false">
               <span class="scenario-btn__media scenario-btn__media--pupil">
-                <img
-                  src="skenario-pupil.jpg"
+                <img src="skenario-pupil.jpg"
                   alt="Perbandingan pupil mata mengecil saat cahaya terang dan melebar saat gelap"
-                  class="scenario-btn__img scenario-btn__img--pupil"
-                  loading="lazy"
-                >
+                  class="scenario-btn__img scenario-btn__img--pupil" loading="lazy">
                 <span class="scenario-btn__check" aria-hidden="true">✓ Dipilih</span>
               </span>
               <span class="scenario-btn__body">
@@ -671,27 +654,37 @@
               <span class="flow-node__icon">👁️</span>
               <span class="flow-node__label">Rangsangan</span>
             </button>
-            <div class="flow-line"><div class="flow-line__pulse"></div></div>
+            <div class="flow-line">
+              <div class="flow-line__pulse"></div>
+            </div>
             <button class="flow-node" data-flow="1">
               <span class="flow-node__icon">🔌</span>
               <span class="flow-node__label">Reseptor</span>
             </button>
-            <div class="flow-line"><div class="flow-line__pulse"></div></div>
+            <div class="flow-line">
+              <div class="flow-line__pulse"></div>
+            </div>
             <button class="flow-node" data-flow="2">
               <span class="flow-node__icon">⚡</span>
               <span class="flow-node__label">Saraf Sensorik</span>
             </button>
-            <div class="flow-line"><div class="flow-line__pulse"></div></div>
+            <div class="flow-line">
+              <div class="flow-line__pulse"></div>
+            </div>
             <button class="flow-node" data-flow="3">
               <span class="flow-node__icon">🧠</span>
               <span class="flow-node__label">Pusat Saraf</span>
             </button>
-            <div class="flow-line"><div class="flow-line__pulse"></div></div>
+            <div class="flow-line">
+              <div class="flow-line__pulse"></div>
+            </div>
             <button class="flow-node" data-flow="4">
               <span class="flow-node__icon">🔗</span>
               <span class="flow-node__label">Saraf Motorik</span>
             </button>
-            <div class="flow-line"><div class="flow-line__pulse"></div></div>
+            <div class="flow-line">
+              <div class="flow-line__pulse"></div>
+            </div>
             <button class="flow-node" data-flow="5">
               <span class="flow-node__icon">💪</span>
               <span class="flow-node__label">Efektor</span>
@@ -796,5 +789,5 @@
 
   <script src="script.js"></script>
 </body>
-</html>
 
+</html>
