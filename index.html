@@ -233,76 +233,79 @@
           </p>
         </div>
 
-        <div class="cards cards--three">
-          <!-- Card: Tulang -->
-          <article class="card card--gerak" data-reveal>
-            <div class="card__icon">🦴</div>
-            <h3 class="card__title">Tulang</h3>
-            <p class="card__desc">
-              Rangka tubuh yang menopang, melindungi organ vital,
-              dan menjadi tempat melekatnya otot.
-            </p>
-            <div class="card__detail">
-              <div class="detail-item">
-                <span class="detail-item__label">Jumlah</span>
-                <span class="detail-item__value">206 tulang</span>
-              </div>
-              <div class="detail-item">
-                <span class="detail-item__label">Fungsi</span>
-                <span class="detail-item__value">Penopang & pelindung</span>
-              </div>
-            </div>
-            <div class="card__example">
-              <strong>Contoh:</strong> Tulang tengkorak melindungi otak, tulang rusuk melindungi jantung dan paru.
-            </div>
-          </article>
+        <!-- Interactive Visual Explorer: Sistem Gerak -->
+        <div class="saraf-explorer saraf-explorer--gerak" data-reveal>
+          <div class="saraf-picker" role="tablist" aria-label="Pilih komponen sistem gerak manusia">
+            <button type="button" class="saraf-btn gerak-btn active" data-gerak="0" role="tab" aria-selected="true">
+              <span class="saraf-btn__media">
+                <img src="gerak-tulang.jpg" alt="Diagram bagian-bagian rangka tulang manusia" class="saraf-btn__img">
+                <span class="saraf-btn__check" aria-hidden="true">✓</span>
+              </span>
+              <span class="saraf-btn__body">
+                <span class="saraf-btn__tag">01 · Alat Gerak Pasif</span>
+                <span class="saraf-btn__title">Tulang</span>
+                <span class="saraf-btn__sub">206 tulang · penopang tubuh</span>
+              </span>
+            </button>
 
-          <!-- Card: Sendi -->
-          <article class="card card--gerak" data-reveal>
-            <div class="card__icon">🔗</div>
-            <h3 class="card__title">Sendi</h3>
-            <p class="card__desc">
-              Penghubung antar tulang yang memungkinkan gerakan tertentu.
-              Setiap sendi memiliki jangkauan gerak yang berbeda.
-            </p>
-            <div class="card__detail">
-              <div class="detail-item">
-                <span class="detail-item__label">Pelumas</span>
-                <span class="detail-item__value">Cairan sinovial</span>
-              </div>
-              <div class="detail-item">
-                <span class="detail-item__label">Jenis</span>
-                <span class="detail-item__value">Engsel, peluru, putar, pelana</span>
-              </div>
-            </div>
-            <div class="card__example">
-              <strong>Contoh:</strong> Sendi lutut (engsel) untuk menekuk kaki, sendi bahu (peluru) untuk memutar
-              lengan.
-            </div>
-          </article>
+            <button type="button" class="saraf-btn gerak-btn" data-gerak="1" role="tab" aria-selected="false">
+              <span class="saraf-btn__media">
+                <img src="gerak-sendi.jpg" alt="Diagram jenis-jenis sendi gerak diarthrosis pada manusia"
+                  class="saraf-btn__img">
+                <span class="saraf-btn__check" aria-hidden="true">✓</span>
+              </span>
+              <span class="saraf-btn__body">
+                <span class="saraf-btn__tag">02 · Penghubung Tulang</span>
+                <span class="saraf-btn__title">Sendi</span>
+                <span class="saraf-btn__sub">Engsel, peluru, putar &amp; pelana</span>
+              </span>
+            </button>
 
-          <!-- Card: Otot -->
-          <article class="card card--gerak" data-reveal>
-            <div class="card__icon">💪</div>
-            <h3 class="card__title">Otot</h3>
-            <p class="card__desc">
-              Penggerak utama tubuh — berkontraksi dan relaksasi
-              untuk menghasilkan gerakan pada tulang melalui sendi.
-            </p>
-            <div class="card__detail">
-              <div class="detail-item">
-                <span class="detail-item__label">Jumlah</span>
-                <span class="detail-item__value">600+ otot</span>
-              </div>
-              <div class="detail-item">
-                <span class="detail-item__label">Jenis</span>
-                <span class="detail-item__value">Lurik, polos, jantung</span>
+            <button type="button" class="saraf-btn gerak-btn" data-gerak="2" role="tab" aria-selected="false">
+              <span class="saraf-btn__media">
+                <img src="gerak-otot.jpg" alt="Diagram anatomi otot-otot utama tubuh manusia" class="saraf-btn__img">
+                <span class="saraf-btn__check" aria-hidden="true">✓</span>
+              </span>
+              <span class="saraf-btn__body">
+                <span class="saraf-btn__tag">03 · Alat Gerak Aktif</span>
+                <span class="saraf-btn__title">Otot</span>
+                <span class="saraf-btn__sub">600+ otot · penggerak utama</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="saraf-detail" id="gerakDetail" role="tabpanel">
+            <div class="saraf-detail__grid">
+              <button type="button" class="saraf-detail__media" data-lightbox-src="gerak-tulang.jpg"
+                data-lightbox-title="Bagian-Bagian Rangka & Tulang Manusia"
+                aria-label="Perbesar gambar anatomi Tulang Manusia">
+                <img src="gerak-tulang.jpg" alt="Diagram bagian-bagian rangka tulang manusia">
+                <span class="saraf-detail__zoom" aria-hidden="true">🔍 Perbesar</span>
+              </button>
+
+              <div class="saraf-detail__body">
+                <span class="saraf-detail__badge">🦴 Alat Gerak Pasif</span>
+                <h3 class="saraf-detail__title">Tulang</h3>
+                <p class="saraf-detail__desc">
+                  Rangka tubuh yang menopang, melindungi organ vital,
+                  dan menjadi tempat melekatnya otot.
+                </p>
+                <div class="card__detail">
+                  <div class="detail-item">
+                    <span class="detail-item__label">Jumlah</span>
+                    <span class="detail-item__value">206 tulang</span>
+                  </div>
+                  <div class="detail-item">
+                    <span class="detail-item__label">Fungsi</span>
+                    <span class="detail-item__value">Penopang &amp; pelindung</span>
+                  </div>
+                </div>
+                <div class="card__example">
+                  <strong>Contoh:</strong> Tulang tengkorak melindungi otak, tulang rusuk melindungi jantung dan paru.
+                </div>
               </div>
             </div>
-            <div class="card__example">
-              <strong>Contoh:</strong> Otot bisep berkontraksi untuk menekuk lengan, otot trisep relaksasi.
-            </div>
-          </article>
+          </div>
         </div>
 
         <!-- Interactive: Kerja Sama Sistem Gerak -->
