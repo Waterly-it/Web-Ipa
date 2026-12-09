@@ -808,5 +808,31 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') closeLightbox();
   });
 
+  /* ── 10. Spine disorder category filter (Kelainan Tulang Belakang page) ── */
+  const spineFilterBtns = document.querySelectorAll('.spine-filter-btn[data-spine-filter]');
+  const spineCards = document.querySelectorAll('.spine-card[data-category]');
+
+  if (spineFilterBtns.length && spineCards.length) {
+    spineFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.spineFilter || 'all';
+
+        spineFilterBtns.forEach(b => {
+          const isActive = b === btn;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+
+        spineCards.forEach(card => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.hidden = !match;
+          if (match) {
+            card.classList.add('revealed');
+          }
+        });
+      });
+    });
+  }
+
 });
 
