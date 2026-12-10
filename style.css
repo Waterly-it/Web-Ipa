@@ -943,6 +943,101 @@
     background: var(--bg-white);
   }
 
+  .card__example--media {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px 12px 12px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--bg-white);
+  }
+
+  .card__example-thumb {
+    position: relative;
+    flex: 0 0 148px;
+    width: 148px;
+    height: 98px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    overflow: hidden;
+    cursor: zoom-in;
+    appearance: none;
+    transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  }
+
+  .card__example-thumb:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+  }
+
+  .card__example-thumb:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .card__example-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .35s cubic-bezier(.4, 0, .2, 1);
+  }
+
+  .card__example-thumb:hover img {
+    transform: scale(1.06);
+  }
+
+  .card__example-zoom {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(28, 41, 35, .78);
+    color: #fff;
+    font-size: .7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    transition: background var(--transition);
+  }
+
+  .card__example-thumb:hover .card__example-zoom {
+    background: var(--accent);
+  }
+
+  .card__example-content {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .card__example-label {
+    display: inline-block;
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--accent-dk);
+    background: var(--surface);
+    padding: 2px 9px;
+    border-radius: 100px;
+    margin-bottom: 6px;
+  }
+
+  .card__example-text {
+    font-size: .875rem;
+    color: var(--ink);
+    line-height: 1.55;
+    margin: 0;
+  }
+
   /* Variant for Sistem Gerak (sits on warm linen --bg section) */
   .saraf-explorer--gerak .saraf-btn {
     background: var(--bg-white);
@@ -3580,6 +3675,21 @@
     .saraf-detail__media {
       height: 270px;
       padding: 10px;
+    }
+
+    .card__example--media {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      padding: 12px;
+    }
+
+    .card__example-thumb {
+      flex: none;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      max-height: 185px;
     }
 
     .interactive-box {
