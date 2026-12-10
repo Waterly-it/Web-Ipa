@@ -227,7 +227,22 @@ document.addEventListener('DOMContentLoaded', () => {
         { label: 'Jumlah', value: '206 tulang' },
         { label: 'Fungsi', value: 'Penopang & pelindung' }
       ],
-      example: 'Tulang tengkorak melindungi otak, tulang rusuk melindungi jantung dan paru.'
+      example: 'Tulang tengkorak melindungi otak, tulang rusuk melindungi jantung dan paru.',
+      exampleMedia: [
+        {
+          src: 'contoh-gerak-tengkorak.jpg',
+          alt: 'Ilustrasi penampang tulang tengkorak manusia yang melindungi organ otak di dalamnya',
+          lightboxTitle: 'Contoh Fungsi Tulang — Tulang Tengkorak Melindungi Otak',
+          caption: 'Tulang Tengkorak (Otak)'
+        },
+        {
+          src: 'contoh-gerak-tulang.jpg',
+          alt: 'Ilustrasi tulang rusuk manusia yang melindungi organ vital jantung dan paru-paru di rongga dada',
+          lightboxTitle: 'Contoh Fungsi Tulang — Tulang Rusuk Melindungi Jantung dan Paru-Paru',
+          caption: 'Tulang Rusuk (Jantung & Paru)',
+          fill: true
+        }
+      ]
     },
     {
       badge: '🔗 Penghubung Tulang',
@@ -240,7 +255,21 @@ document.addEventListener('DOMContentLoaded', () => {
         { label: 'Pelumas', value: 'Cairan sinovial' },
         { label: 'Jenis', value: 'Engsel, peluru, putar, pelana' }
       ],
-      example: 'Sendi lutut (engsel) untuk menekuk kaki, sendi bahu (peluru) untuk memutar lengan.'
+      example: 'Sendi lutut (engsel) untuk menekuk kaki, sendi bahu (peluru) untuk memutar lengan.',
+      exampleMedia: [
+        {
+          src: 'contoh-gerak-sendi-lutut.jpg',
+          alt: 'Ilustrasi gerakan menekuk lutut menggunakan sendi engsel pada kaki',
+          lightboxTitle: 'Contoh Sendi Engsel — Menekuk Kaki pada Sendi Lutut',
+          caption: 'Sendi Lutut (Engsel)'
+        },
+        {
+          src: 'contoh-gerak-sendi-bahu.jpg',
+          alt: 'Foto gerakan merentangkan dan memutar lengan menggunakan sendi peluru di bahu',
+          lightboxTitle: 'Contoh Sendi Peluru — Memutar Lengan pada Sendi Bahu',
+          caption: 'Sendi Bahu (Peluru)'
+        }
+      ]
     },
     {
       badge: '💪 Alat Gerak Aktif',
@@ -253,7 +282,15 @@ document.addEventListener('DOMContentLoaded', () => {
         { label: 'Jumlah', value: '600+ otot' },
         { label: 'Jenis', value: 'Lurik, polos, jantung' }
       ],
-      example: 'Otot bisep berkontraksi untuk menekuk lengan, otot trisep relaksasi.'
+      example: 'Otot bisep berkontraksi untuk menekuk lengan, otot trisep relaksasi.',
+      exampleMedia: [
+        {
+          src: 'contoh-gerak-otot.jpg',
+          alt: 'Diagram kerja otot bisep berkontraksi saat lengan terangkat dan otot trisep berkontraksi saat lengan lurus kembali',
+          lightboxTitle: 'Contoh Kerja Otot Antagonis — Bisep & Trisep saat Menekuk dan Meluruskan Lengan',
+          contain: true
+        }
+      ]
     }
   ];
 
@@ -279,6 +316,63 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       `).join('');
 
+      let exampleHtml = `
+        <div class="card__example">
+          <strong>Contoh:</strong> ${item.example}
+        </div>
+      `;
+
+      if (item.exampleMedia && item.exampleMedia.length === 1) {
+        const m = item.exampleMedia[0];
+        const modClass = m.square
+          ? ' card__example-thumb--square'
+          : (m.contain ? ' card__example-thumb--contain' : '');
+        exampleHtml = `
+          <div class="card__example card__example--media">
+            <button
+              type="button"
+              class="card__example-thumb${modClass}"
+              data-lightbox-src="${m.src}"
+              data-lightbox-title="${m.lightboxTitle}"
+              aria-label="Perbesar gambar contoh ${item.title}"
+            >
+              <img src="${m.src}" alt="${m.alt}">
+              <span class="card__example-zoom" aria-hidden="true">🔍</span>
+            </button>
+            <div class="card__example-content">
+              <span class="card__example-label">Contoh Nyata</span>
+              <p class="card__example-text">${item.example}</p>
+            </div>
+          </div>
+        `;
+      } else if (item.exampleMedia && item.exampleMedia.length > 1) {
+        const thumbsHtml = item.exampleMedia.map(m => `
+          <button
+            type="button"
+            class="card__example-item"
+            data-lightbox-src="${m.src}"
+            data-lightbox-title="${m.lightboxTitle}"
+            aria-label="Perbesar gambar ${m.caption || item.title}"
+          >
+            <span class="card__example-item-img${m.fill ? ' card__example-item-img--fill' : ''}">
+              <img src="${m.src}" alt="${m.alt}">
+              <span class="card__example-zoom" aria-hidden="true">🔍</span>
+            </span>
+            ${m.caption ? `<span class="card__example-caption">${m.caption}</span>` : ''}
+          </button>
+        `).join('');
+
+        exampleHtml = `
+          <div class="card__example card__example--multi">
+            <div class="card__example-content">
+              <span class="card__example-label">Contoh Nyata</span>
+              <p class="card__example-text">${item.example}</p>
+            </div>
+            <div class="card__example-gallery">${thumbsHtml}</div>
+          </div>
+        `;
+      }
+
       gerakDetail.innerHTML = `
         <div class="saraf-detail__grid">
           <button
@@ -297,9 +391,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <h3 class="saraf-detail__title">${item.title}</h3>
             <p class="saraf-detail__desc">${item.desc}</p>
             <div class="card__detail">${statsHtml}</div>
-            <div class="card__example">
-              <strong>Contoh:</strong> ${item.example}
-            </div>
+            ${exampleHtml}
           </div>
         </div>
       `;
@@ -555,17 +647,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   ];
 
-  const flowNodes    = document.querySelectorAll('.flow-node');
-  const flowCard     = document.getElementById('flowCard');
+  const flowNodes = document.querySelectorAll('.flow-node');
+  const flowCard = document.getElementById('flowCard');
   const flowMediaBtn = document.getElementById('flowMediaBtn');
-  const flowImg      = document.getElementById('flowImg');
-  const flowStepEl   = document.getElementById('flowStep');
-  const flowTitleEl  = document.getElementById('flowTitle');
-  const flowTextEl   = document.getElementById('flowText');
-  const flowNoteEl   = document.getElementById('flowNote');
-  const flowPrevBtn  = document.getElementById('flowPrev');
-  const flowNextBtn  = document.getElementById('flowNext');
-  let activeFlowIdx  = 0;
+  const flowImg = document.getElementById('flowImg');
+  const flowStepEl = document.getElementById('flowStep');
+  const flowTitleEl = document.getElementById('flowTitle');
+  const flowTextEl = document.getElementById('flowText');
+  const flowNoteEl = document.getElementById('flowNote');
+  const flowPrevBtn = document.getElementById('flowPrev');
+  const flowNextBtn = document.getElementById('flowNext');
+  let activeFlowIdx = 0;
 
   function selectFlowStep(idx) {
     if (idx < 0 || idx >= flowData.length) return;
@@ -578,17 +670,17 @@ document.addEventListener('DOMContentLoaded', () => {
       n.setAttribute('aria-selected', String(isCurrent));
     });
 
-    if (flowStepEl)  flowStepEl.textContent  = d.step;
+    if (flowStepEl) flowStepEl.textContent = d.step;
     if (flowTitleEl) flowTitleEl.textContent = d.title;
-    if (flowTextEl)  flowTextEl.textContent  = d.text;
-    if (flowNoteEl)  flowNoteEl.innerHTML    = d.note;
+    if (flowTextEl) flowTextEl.textContent = d.text;
+    if (flowNoteEl) flowNoteEl.innerHTML = d.note;
 
     if (flowImg) {
       flowImg.src = d.image;
       flowImg.alt = d.alt;
     }
     if (flowMediaBtn) {
-      flowMediaBtn.dataset.lightboxSrc   = d.image;
+      flowMediaBtn.dataset.lightboxSrc = d.image;
       flowMediaBtn.dataset.lightboxTitle = d.lightboxTitle;
       flowMediaBtn.setAttribute('aria-label', `Perbesar gambar ${d.title}`);
       flowMediaBtn.classList.toggle('flow-detail__media--photo', Boolean(d.isPhoto));
