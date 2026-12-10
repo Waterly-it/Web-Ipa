@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kelainan Tulang Belakang — Digital Human Body Explorer</title>
   <meta name="description"
-    content="Pelajari berbagai kelainan tulang belakang pada manusia seperti skoliosis, kifosis, lordosis, spondilolistesis, HNP (saraf kejepit), dan sindrom punggung datar lengkap dengan foto postur, rontgen, dan MRI.">
+    content="Pelajari berbagai kelainan tulang belakang pada manusia seperti skoliosis, kifosis, lordosis, spondilolistesis, dan stenosis spinal lengkap dengan foto postur, rontgen, dan MRI.">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -46,8 +46,8 @@
         <p class="subhero__desc">
           Tulang belakang berfungsi menopang tubuh dan melindungi sumsum tulang belakang.
           Kebiasaan postur yang salah, cedera, atau faktor pertumbuhan dapat menyebabkan perubahan
-          kelengkungan maupun pergeseran ruas tulang. Pelajari 6 kelainan utamanya melalui foto asli,
-          rontgen (X-Ray), dan MRI berikut.
+          kelengkungan, pergeseran ruas, hingga penyempitan saluran tulang belakang. Pelajari 5 kelainan
+          utamanya melalui foto asli, rontgen (X-Ray), dan MRI berikut.
         </p>
 
         <div class="subhero__chips" aria-label="Lompat cepat ke jenis kelainan tulang belakang">
@@ -55,8 +55,7 @@
           <a href="#kifosis" class="subhero__chip">02 · Kifosis</a>
           <a href="#lordosis" class="subhero__chip">03 · Lordosis</a>
           <a href="#spondilolistesis" class="subhero__chip">04 · Spondilolistesis</a>
-          <a href="#hnp" class="subhero__chip">05 · HNP (Saraf Kejepit)</a>
-          <a href="#flatback" class="subhero__chip">06 · Punggung Datar</a>
+          <a href="#stenosis-spinal" class="subhero__chip">05 · Stenosis Spinal</a>
         </div>
       </div>
     </section>
@@ -67,7 +66,7 @@
     <section class="section section--spine" id="daftar-kelainan">
       <div class="wrap">
         <div class="section__header spine-header">
-          <span class="section__number">6 JENIS UTAMA</span>
+          <span class="section__number">5 JENIS UTAMA</span>
           <h2 class="section__title">Mengenal Kelainan Tulang Belakang</h2>
           <p class="section__subtitle">
             Klik gambar postur, X-Ray, atau MRI pada setiap kartu untuk memperbesar dan mengamati
@@ -78,10 +77,10 @@
         <!-- Category Filter -->
         <div class="spine-filters" role="group" aria-label="Filter kategori kelainan tulang belakang">
           <button type="button" class="spine-filter-btn active" data-spine-filter="all" aria-pressed="true">
-            Semua (6)
+            Semua (5)
           </button>
           <button type="button" class="spine-filter-btn" data-spine-filter="kelengkungan" aria-pressed="false">
-            Kelainan Kelengkungan (4)
+            Kelainan Kelengkungan (3)
           </button>
           <button type="button" class="spine-filter-btn" data-spine-filter="struktur" aria-pressed="false">
             Pergeseran &amp; Saraf (2)
@@ -344,71 +343,28 @@
             </div>
           </article>
 
-          <!-- 05. HNP / SARAF KEJEPIT -->
-          <article class="spine-card" id="hnp" data-category="struktur" data-reveal>
-            <div class="spine-card__gallery spine-card__gallery--single">
+          <!-- 05. STENOSIS SPINAL -->
+          <article class="spine-card" id="stenosis-spinal" data-category="struktur" data-reveal>
+            <div class="spine-card__gallery spine-card__gallery--dual">
               <div class="spine-media">
-                <span class="spine-media__tag spine-media__tag--scan">Scan MRI Lumbar (L4–L5)</span>
-                <button type="button" class="spine-media__frame spine-media__frame--scan spine-media__frame--tall"
+                <span class="spine-media__tag spine-media__tag--scan">Scan MRI (L4–L5)</span>
+                <button type="button" class="spine-media__frame spine-media__frame--scan"
                   data-lightbox-src="kelainan-hnp-mri.jpg"
-                  data-lightbox-title="HNP (Saraf Kejepit) — Scan MRI Penonjolan Bantalan L4–L5"
-                  aria-label="Perbesar scan MRI HNP Saraf Kejepit">
+                  data-lightbox-title="Stenosis Spinal — Scan MRI Penyempitan Saluran Tulang Belakang (L4–L5)"
+                  aria-label="Perbesar scan MRI Stenosis Spinal">
                   <img src="kelainan-hnp-mri.jpg"
-                    alt="Scan MRI tulang belakang lumbar L1 hingga L5 dengan lingkaran merah menandai bantalan L4-L5 yang menonjol menekan saluran saraf">
+                    alt="Scan MRI tulang belakang lumbar L1 hingga L5 dengan lingkaran merah menandai penyempitan saluran tulang belakang di area L4-L5 yang menekan saraf">
                   <span class="spine-media__zoom" aria-hidden="true">🔍 Perbesar</span>
                 </button>
               </div>
-            </div>
-
-            <div class="spine-card__body">
-              <div class="spine-card__top">
-                <span class="spine-card__badge spine-card__badge--warm">05 · Bantalan &amp; Saraf</span>
-                <span class="spine-card__latin">Hernia Nukleus Pulposus</span>
-              </div>
-              <h3 class="spine-card__title">HNP (Saraf Kejepit)</h3>
-              <p class="spine-card__desc">
-                <strong>Hernia Nukleus Pulposus (HNP)</strong> terjadi ketika bantalan lunak di antara ruas
-                tulang belakang (diskus intervertebralis) mengalami robekan atau <strong>menonjol keluar</strong>
-                ke saluran saraf (seperti pada lingkaran merah <strong>L4–L5</strong> di gambar MRI) sehingga
-                menekan akar saraf tulang belakang.
-              </p>
-              <div class="spine-card__meta">
-                <div class="spine-meta-box">
-                  <h4>Penyebab Umum</h4>
-                  <ul class="card__list">
-                    <li>Mengangkat beban berat dengan posisi punggung membungkuk</li>
-                    <li>Duduk terlalu lama tanpa jeda peregangan</li>
-                    <li>Penuaan alami yang membuat bantalan tulang kering &amp; rapuh</li>
-                  </ul>
-                </div>
-                <div class="spine-meta-box">
-                  <h4>Ciri &amp; Gejala</h4>
-                  <ul class="card__list">
-                    <li>Nyeri tajam menjalar dari pinggang ke bokong hingga kaki (<em>skiatika</em>)</li>
-                    <li>Mati rasa, kebas, atau kesemutan di tungkai/kaki</li>
-                    <li>Kelemahan otot kaki pada penekanan saraf yang berat</li>
-                  </ul>
-                </div>
-              </div>
-              <div class="card__example">
-                <strong>Penanganan &amp; Pencegahan:</strong> Selalu tekuk lutut (bukan membungkukkan pinggang)
-                saat mengangkat benda berat, jaga postur duduk, lakukan fisioterapi, dan segera periksa ke dokter
-                bila muncul rasa kebas atau lemas pada kaki.
-              </div>
-            </div>
-          </article>
-
-          <!-- 06. FLAT BACK SYNDROME -->
-          <article class="spine-card" id="flatback" data-category="kelengkungan" data-reveal>
-            <div class="spine-card__gallery spine-card__gallery--single">
               <div class="spine-media">
-                <span class="spine-media__tag spine-media__tag--scan">Rontgen (X-Ray) Lumbar</span>
-                <button type="button" class="spine-media__frame spine-media__frame--scan spine-media__frame--tall"
+                <span class="spine-media__tag spine-media__tag--scan">Rontgen (X-Ray)</span>
+                <button type="button" class="spine-media__frame spine-media__frame--scan"
                   data-lightbox-src="kelainan-flatback-xray.jpg"
-                  data-lightbox-title="Sindrom Punggung Datar (Flat Back) — Hasil Rontgen Tulang Belakang Lurus"
-                  aria-label="Perbesar foto rontgen Sindrom Punggung Datar">
+                  data-lightbox-title="Stenosis Spinal — Hasil Rontgen Tulang Belakang Lumbar"
+                  aria-label="Perbesar foto rontgen Stenosis Spinal">
                   <img src="kelainan-flatback-xray.jpg"
-                    alt="Hasil rontgen tampak samping memperlihatkan tulang belakang pinggang yang kehilangan lengkungan alami dan menjadi lurus datar">
+                    alt="Hasil rontgen tampak samping tulang belakang pinggang (lumbar) pada kondisi stenosis spinal">
                   <span class="spine-media__zoom" aria-hidden="true">🔍 Perbesar</span>
                 </button>
               </div>
@@ -416,38 +372,39 @@
 
             <div class="spine-card__body">
               <div class="spine-card__top">
-                <span class="spine-card__badge">06 · Kelainan Kelengkungan</span>
-                <span class="spine-card__latin">Flat Back Syndrome</span>
+                <span class="spine-card__badge spine-card__badge--warm">05 · Penyempitan &amp; Saraf</span>
+                <span class="spine-card__latin">Spinal Stenosis</span>
               </div>
-              <h3 class="spine-card__title">Sindrom Punggung Datar</h3>
+              <h3 class="spine-card__title">Stenosis Spinal</h3>
               <p class="spine-card__desc">
-                Normalnya tulang belakang bagian pinggang (lumbar) memiliki lengkungan ringan ke depan untuk
-                menjaga keseimbangan tubuh. Pada <strong>Flat Back Syndrome</strong>, lengkungan alami tersebut
-                <strong>hilang atau menjadi terlalu lurus</strong> seperti pada foto rontgen, sehingga pusat
-                gravitasi tubuh condong ke depan.
+                <strong>Stenosis spinal</strong> adalah <strong>penyempitan ruang di dalam saluran tulang
+                belakang</strong>. Penyempitan ini dapat memberi tekanan pada sumsum tulang belakang maupun
+                saraf di sekitarnya (seperti terlihat pada area yang ditandai di scan MRI dan foto rontgen
+                lumbar di samping), dan paling sering terjadi di area punggung bawah (lumbar) atau leher.
               </p>
               <div class="spine-card__meta">
                 <div class="spine-meta-box">
                   <h4>Penyebab Umum</h4>
                   <ul class="card__list">
-                    <li>Duduk merosot (<em>slouching</em>) dengan panggul miring ke belakang</li>
-                    <li>Degenerasi bantalan tulang belakang atau radang sendi tulang belakang</li>
-                    <li>Ketidakseimbangan otot paha belakang yang terlalu tegang</li>
+                    <li>Pengapuran sendi (osteoartritis) yang membentuk taji tulang (<em>bone spur</em>)</li>
+                    <li>Penebalan ligamen atau bantalan tulang yang menonjol ke saluran saraf</li>
+                    <li>Cedera tulang belakang atau saluran tulang belakang yang sempit sejak lahir</li>
                   </ul>
                 </div>
                 <div class="spine-meta-box">
                   <h4>Ciri &amp; Gejala</h4>
                   <ul class="card__list">
-                    <li>Sulit berdiri tegak lurus dalam waktu lama tanpa menekuk lutut</li>
-                    <li>Cepat pegal di punggung bawah, panggul, dan leher</li>
-                    <li>Tubuh cenderung terasa condong ke depan saat berjalan jauh</li>
+                    <li>Nyeri, kram, atau pegal di punggung bawah yang menjalar ke bokong dan kaki</li>
+                    <li>Kesemutan, mati rasa, atau kaki terasa lemah saat berdiri maupun berjalan jauh</li>
+                    <li>Keluhan biasanya sedikit mereda ketika duduk atau membungkuk ke depan</li>
                   </ul>
                 </div>
               </div>
               <div class="card__example">
-                <strong>Penanganan &amp; Pencegahan:</strong> Perbaiki ergonomi kursi saat belajar/bekerja
-                (gunakan penopang pinggang), lakukan peregangan otot paha belakang, dan latih penguatan
-                otot ekstensor punggung secara teratur.
+                <strong>Penanganan &amp; Pencegahan:</strong> Jaga postur tubuh dan berat badan ideal,
+                rutin lakukan peregangan serta fisioterapi penguatan otot punggung dan perut (<em>core</em>),
+                hindari mengangkat beban berlebih dengan posisi membungkuk, serta segera konsultasikan ke
+                dokter bila muncul rasa kebas atau kelemahan pada kaki.
               </div>
             </div>
           </article>
@@ -494,7 +451,7 @@
             <h3 class="tip-card__title">Tekuk Lutut Saat Mengangkat</h3>
             <p class="tip-card__desc">
               Saat mengangkat tas atau barang berat, jongkoklah dengan menekuk lutut dan jaga punggung
-              tetap lurus agar bantalan tulang tidak terjepit (HNP).
+              tetap lurus agar tidak memicu pergeseran ruas maupun penyempitan saraf tulang belakang.
             </p>
           </article>
 
