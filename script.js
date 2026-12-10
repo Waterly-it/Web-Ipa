@@ -105,7 +105,10 @@ document.addEventListener('DOMContentLoaded', () => {
         'Mengatur gerakan sadar',
         'Pusat memori dan emosi'
       ],
-      example: 'Memutuskan mengangkat tangan saat guru bertanya.'
+      example: 'Memutuskan mengangkat tangan saat guru bertanya.',
+      exampleImage: 'contoh-saraf-otak.jpg',
+      exampleAlt: 'Para siswa mengangkat tangan di kelas saat guru bertanya sebagai contoh gerak sadar oleh otak',
+      exampleLightboxTitle: 'Contoh Kerja Otak — Mengangkat Tangan saat Guru Bertanya'
     },
     {
       badge: '🦴 Sistem Saraf Pusat',
@@ -119,7 +122,10 @@ document.addEventListener('DOMContentLoaded', () => {
         'Pusat refleks sederhana',
         'Dilindungi oleh ruas-ruas tulang belakang'
       ],
-      example: 'Menarik tangan saat menyentuh benda panas — refleks tanpa menunggu otak.'
+      example: 'Menarik tangan saat menyentuh benda panas — refleks tanpa menunggu otak.',
+      exampleImage: 'contoh-saraf-sumsum.jpg',
+      exampleAlt: 'Tangan spontan menjauh dari uap dan ceret panas sebagai contoh gerak refleks sumsum tulang belakang',
+      exampleLightboxTitle: 'Contoh Kerja Sumsum Tulang Belakang — Refleks Menarik Tangan dari Benda Panas'
     },
     {
       badge: '⚡ Sistem Saraf Tepi',
@@ -133,7 +139,10 @@ document.addEventListener('DOMContentLoaded', () => {
         'Saraf motorik: membawa perintah ke efektor',
         'Menjangkau seluruh organ dan otot'
       ],
-      example: 'Kulit jari merasakan sentuhan lalu mengirim sinyal ke otak.'
+      example: 'Kulit jari merasakan sentuhan lalu mengirim sinyal ke otak.',
+      exampleImage: 'contoh-saraf-tepi.jpg',
+      exampleAlt: 'Ujung jari menyentuh tekstur kain dari dekat sebagai contoh kerja reseptor dan saraf tepi',
+      exampleLightboxTitle: 'Contoh Kerja Saraf Tepi — Kulit Jari Merasakan Sentuhan'
     }
   ];
 
@@ -171,8 +180,21 @@ document.addEventListener('DOMContentLoaded', () => {
             <h3 class="saraf-detail__title">${item.title}</h3>
             <p class="saraf-detail__desc">${item.desc}</p>
             <ul class="card__list">${listHtml}</ul>
-            <div class="card__example">
-              <strong>Contoh:</strong> ${item.example}
+            <div class="card__example card__example--media">
+              <button
+                type="button"
+                class="card__example-thumb"
+                data-lightbox-src="${item.exampleImage}"
+                data-lightbox-title="${item.exampleLightboxTitle}"
+                aria-label="Perbesar foto contoh kerja ${item.title}"
+              >
+                <img src="${item.exampleImage}" alt="${item.exampleAlt}">
+                <span class="card__example-zoom" aria-hidden="true">🔍</span>
+              </button>
+              <div class="card__example-content">
+                <span class="card__example-label">Contoh Nyata</span>
+                <p class="card__example-text">${item.example}</p>
+              </div>
             </div>
           </div>
         </div>
